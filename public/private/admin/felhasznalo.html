@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <script src="/tema.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Felhasználók</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/colors.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#tartalom">Ugrás a tartalomra</a>
+  <header class="fejlec">
+    <span class="allapot allapot-jel allapot-ok"><i class="bi bi-wifi" aria-hidden="true"></i> Online</span>
+    <h1 class="oldal-cim">Felhasználók</h1>
+    <a class="btn btn-warning nagy-gomb fejlec-menu" href="/private/menu.html"><i class="bi bi-grid-fill" aria-hidden="true"></i> Menü</a>
+  </header>
+  <main id="tartalom" class="container fo">
+    <details class="lenyilo">
+      <summary>Profilok</summary>
+      <div class="lenyilo-bel">
+    <div class="table-responsive">
+      <table class="table tabla mb-0">
+        <thead>
+          <tr>
+            <th>Név</th>
+            <th>Felhasználónév</th>
+            <th>Szerep</th>
+            <th>Téma</th>
+            <th>Utolsó belépés</th>
+            <th>Jogosultság</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Kis Anna</td>
+            <td>kulcs</td>
+            <td>Főfiók</td>
+            <td>Ipari kék</td>
+            <td>2026. 11. 18. 18:40</td>
+            <td>
+              <div class="jog-lista">
+                <label><input type="checkbox" checked disabled> Adminisztráció</label>
+                <label><input type="checkbox" checked disabled> Bevételezés</label>
+                <label><input type="checkbox" checked disabled> Kiszedés</label>
+                <label><input type="checkbox" checked disabled> Új cikk</label>
+                <label><input type="checkbox" checked disabled> Kimutatások</label>
+                <label><input type="checkbox" checked disabled> Készletfigyelés</label>
+                <label><input type="checkbox" checked disabled> Leltár</label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Kovács Anna</td>
+            <td>anna.kovacs</td>
+            <td>Raktáros</td>
+            <td>Raktári zöld</td>
+            <td>2026. 11. 18. 18:22</td>
+            <td>
+              <div class="jog-lista">
+                <label><input type="checkbox" disabled> Adminisztráció</label>
+                <label><input type="checkbox" checked disabled> Bevételezés</label>
+                <label><input type="checkbox" checked disabled> Kiszedés</label>
+                <label><input type="checkbox" disabled> Új cikk</label>
+                <label><input type="checkbox" disabled> Kimutatások</label>
+                <label><input type="checkbox" disabled> Készletfigyelés</label>
+                <label><input type="checkbox" checked disabled> Leltár</label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Nagy Péter</td>
+            <td>peter.nagy</td>
+            <td>Kiszedő</td>
+            <td>Grafit</td>
+            <td>2026. 11. 18. 18:05</td>
+            <td>
+              <div class="jog-lista">
+                <label><input type="checkbox" disabled> Adminisztráció</label>
+                <label><input type="checkbox" disabled> Bevételezés</label>
+                <label><input type="checkbox" checked disabled> Kiszedés</label>
+                <label><input type="checkbox" disabled> Új cikk</label>
+                <label><input type="checkbox" disabled> Kimutatások</label>
+                <label><input type="checkbox" disabled> Készletfigyelés</label>
+                <label><input type="checkbox" disabled> Leltár</label>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+      </div>
+    </details>
+    <details class="lenyilo">
+      <summary>Szerkesztés</summary>
+      <div class="lenyilo-bel">
+    <div class="valasz mb-3">
+      <label class="form-label" for="fiok">Fiók</label>
+      <select class="form-select" id="fiok">
+        <option selected>Kis Anna · főfiók</option>
+        <option>Kovács Anna · raktáros</option>
+        <option>Nagy Péter · kiszedő</option>
+      </select>
+      <div class="lapok">
+        <section class="lap">
+          <section class="kartya">
+            <dl class="adat mb-3">
+              <div><dt>Állapot</dt><dd>Aktív</dd></div>
+              <div><dt>Utolsó belépés</dt><dd>2026. 11. 18. 18:40</dd></div>
+              <div><dt>Szerep</dt><dd>Főfiók</dd></div>
+            </dl>
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-md-4">
+                <label class="form-label" for="a-nev">Név</label>
+                <input class="form-control" id="a-nev" value="Kis Anna">
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="form-label" for="a-user">Felhasználónév</label>
+                <input class="form-control" id="a-user" value="kulcs">
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="form-label" for="a-pass">Jelszó</label>
+                <input class="form-control" id="a-pass" type="password" placeholder="Változatlan">
+              </div>
+            </div>
+            <p class="csoport">Téma</p>
+            <div class="savok mb-3">
+              <label class="ful"><input type="radio" name="tema-anna" checked><span>Ipari</span></label>
+              <label class="ful"><input type="radio" name="tema-anna"><span>Grafit</span></label>
+              <label class="ful"><input type="radio" name="tema-anna"><span>Zöld</span></label>
+              <label class="ful"><input type="radio" name="tema-anna"><span>Acél</span></label>
+              <label class="ful"><input type="radio" name="tema-anna"><span>Éjszaka</span></label>
+            </div>
+            <p class="csoport">Jogosultság</p>
+            <div class="jog-valaszto mb-3">
+              <label class="jog"><input type="checkbox" checked><span>Adminisztráció</span></label>
+              <label class="jog"><input type="checkbox" checked><span>Bevételezés</span></label>
+              <label class="jog"><input type="checkbox" checked><span>Kiszedés</span></label>
+              <label class="jog"><input type="checkbox" checked><span>Új cikk</span></label>
+              <label class="jog"><input type="checkbox" checked><span>Kimutatások</span></label>
+              <label class="jog"><input type="checkbox" checked><span>Készletfigyelés</span></label>
+              <label class="jog"><input type="checkbox" checked><span>Leltár</span></label>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="button" class="btn btn-warning nagy-gomb">Mentés</button>
+              <button type="button" class="btn btn-outline-danger nagy-gomb" disabled><i class="bi bi-lock" aria-hidden="true"></i> Főfiók</button>
+            </div>
+          </section>
+        </section>
+        <section class="lap">
+          <section class="kartya">
+            <dl class="adat mb-3">
+              <div><dt>Állapot</dt><dd>Aktív</dd></div>
+              <div><dt>Utolsó belépés</dt><dd>2026. 11. 18. 18:22</dd></div>
+              <div><dt>Szerep</dt><dd>Raktáros</dd></div>
+            </dl>
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-md-4">
+                <label class="form-label" for="b-nev">Név</label>
+                <input class="form-control" id="b-nev" value="Kovács Anna">
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="form-label" for="b-user">Felhasználónév</label>
+                <input class="form-control" id="b-user" value="anna.kovacs">
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="form-label" for="b-pass">Jelszó</label>
+                <input class="form-control" id="b-pass" type="password" placeholder="Változatlan">
+              </div>
+            </div>
+            <p class="csoport">Téma</p>
+            <div class="savok mb-3">
+              <label class="ful"><input type="radio" name="tema-ka"><span>Ipari</span></label>
+              <label class="ful"><input type="radio" name="tema-ka"><span>Grafit</span></label>
+              <label class="ful"><input type="radio" name="tema-ka" checked><span>Zöld</span></label>
+              <label class="ful"><input type="radio" name="tema-ka"><span>Acél</span></label>
+              <label class="ful"><input type="radio" name="tema-ka"><span>Éjszaka</span></label>
+            </div>
+            <p class="csoport">Jogosultság</p>
+            <div class="jog-valaszto mb-3">
+              <label class="jog"><input type="checkbox"><span>Adminisztráció</span></label>
+              <label class="jog"><input type="checkbox" checked><span>Bevételezés</span></label>
+              <label class="jog"><input type="checkbox" checked><span>Kiszedés</span></label>
+              <label class="jog"><input type="checkbox"><span>Új cikk</span></label>
+              <label class="jog"><input type="checkbox"><span>Kimutatások</span></label>
+              <label class="jog"><input type="checkbox"><span>Készletfigyelés</span></label>
+              <label class="jog"><input type="checkbox" checked><span>Leltár</span></label>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="button" class="btn btn-warning nagy-gomb">Mentés</button>
+              <button type="button" class="btn btn-outline-danger nagy-gomb"><i class="bi bi-trash" aria-hidden="true"></i> Törlés</button>
+            </div>
+          </section>
+        </section>
+        <section class="lap">
+          <section class="kartya">
+            <dl class="adat mb-3">
+              <div><dt>Állapot</dt><dd>Aktív</dd></div>
+              <div><dt>Utolsó belépés</dt><dd>2026. 11. 18. 18:05</dd></div>
+              <div><dt>Szerep</dt><dd>Kiszedő</dd></div>
+            </dl>
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-md-4">
+                <label class="form-label" for="c-nev">Név</label>
+                <input class="form-control" id="c-nev" value="Nagy Péter">
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="form-label" for="c-user">Felhasználónév</label>
+                <input class="form-control" id="c-user" value="peter.nagy">
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="form-label" for="c-pass">Jelszó</label>
+                <input class="form-control" id="c-pass" type="password" placeholder="Változatlan">
+              </div>
+            </div>
+            <p class="csoport">Téma</p>
+            <div class="savok mb-3">
+              <label class="ful"><input type="radio" name="tema-np"><span>Ipari</span></label>
+              <label class="ful"><input type="radio" name="tema-np" checked><span>Grafit</span></label>
+              <label class="ful"><input type="radio" name="tema-np"><span>Zöld</span></label>
+              <label class="ful"><input type="radio" name="tema-np"><span>Acél</span></label>
+              <label class="ful"><input type="radio" name="tema-np"><span>Éjszaka</span></label>
+            </div>
+            <p class="csoport">Jogosultság</p>
+            <div class="jog-valaszto mb-3">
+              <label class="jog"><input type="checkbox"><span>Adminisztráció</span></label>
+              <label class="jog"><input type="checkbox"><span>Bevételezés</span></label>
+              <label class="jog"><input type="checkbox" checked><span>Kiszedés</span></label>
+              <label class="jog"><input type="checkbox"><span>Új cikk</span></label>
+              <label class="jog"><input type="checkbox"><span>Kimutatások</span></label>
+              <label class="jog"><input type="checkbox"><span>Készletfigyelés</span></label>
+              <label class="jog"><input type="checkbox"><span>Leltár</span></label>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="button" class="btn btn-warning nagy-gomb">Mentés</button>
+              <button type="button" class="btn btn-outline-danger nagy-gomb"><i class="bi bi-trash" aria-hidden="true"></i> Törlés</button>
+            </div>
+          </section>
+        </section>
+      </div>
+    </div>
+      </div>
+    </details>
+
+    <details class="lenyilo">
+      <summary>Új fiók</summary>
+      <div class="lenyilo-bel">
+    <section class="kartya">
+      <div class="row g-3 mb-3">
+        <div class="col-12 col-md-4">
+          <label class="form-label" for="uj-nev">Név</label>
+          <input class="form-control" id="uj-nev">
+        </div>
+        <div class="col-12 col-md-4">
+          <label class="form-label" for="uj-user">Felhasználónév</label>
+          <input class="form-control" id="uj-user">
+        </div>
+        <div class="col-12 col-md-4">
+          <label class="form-label" for="uj-pass">Jelszó</label>
+          <input class="form-control" id="uj-pass" type="password">
+        </div>
+      </div>
+      <p class="csoport">Téma</p>
+      <div class="savok mb-3">
+        <label class="ful"><input type="radio" name="tema-uj" checked><span>Ipari</span></label>
+        <label class="ful"><input type="radio" name="tema-uj"><span>Grafit</span></label>
+        <label class="ful"><input type="radio" name="tema-uj"><span>Zöld</span></label>
+        <label class="ful"><input type="radio" name="tema-uj"><span>Acél</span></label>
+        <label class="ful"><input type="radio" name="tema-uj"><span>Éjszaka</span></label>
+      </div>
+      <p class="csoport">Jogosultság</p>
+      <div class="jog-valaszto mb-3">
+        <label class="jog"><input type="checkbox"><span>Adminisztráció</span></label>
+        <label class="jog"><input type="checkbox"><span>Bevételezés</span></label>
+        <label class="jog"><input type="checkbox" checked><span>Kiszedés</span></label>
+        <label class="jog"><input type="checkbox"><span>Új cikk</span></label>
+        <label class="jog"><input type="checkbox"><span>Kimutatások</span></label>
+        <label class="jog"><input type="checkbox"><span>Készletfigyelés</span></label>
+        <label class="jog"><input type="checkbox"><span>Leltár</span></label>
+      </div>
+      <button type="button" class="btn btn-warning nagy-gomb w-100">Létrehozás</button>
+    </section>
+      </div>
+    </details>
+  </main>
+  <script src="/script.js"></script>
+<script>
+function fiokTolto(panel, user) {
+  panel.querySelector('dd').textContent = user.aktiv ? 'Aktív' : 'Inaktív';
+  const dds = panel.querySelectorAll('dd');
+  dds[1].textContent = user.utolso_belepes || '–';
+  dds[2].textContent = SZEREP[user.szerep] || user.szerep;
+  panel.querySelector('input[id$="-nev"]').value = user.nev;
+  panel.querySelector('input[id$="-user"]').value = user.felhasznalonev;
+  panel.querySelector('input[type="password"]').value = '';
+  const radioNev = panel.querySelector('input[type="radio"]').name;
+  temaJelol(radioNev, user.tema);
+  jogbeallit(panel, user);
+  const torles = panel.querySelector('.btn-outline-danger');
+  if (user.szerep === 'fofiok') {
+    torles.disabled = true;
+    torles.innerHTML = '<i class="bi bi-lock" aria-hidden="true"></i> Főfiók';
+  } else {
+    torles.disabled = false;
+    torles.innerHTML = '<i class="bi bi-trash" aria-hidden="true"></i> Törlés';
+  }
+}
+
+async function initFelhasznalo() {
+  await belepett();
+  const szerkesztes = document.querySelectorAll('details')[1];
+  const panel = egyPanel(szerkesztes.querySelector('.valasz'));
+  const select = document.getElementById('fiok');
+  const tabla = document.querySelector('tbody');
+  let lista = [];
+
+  function tablazat() {
+    tabla.innerHTML = '';
+    lista.forEach(user => {
+      const jogok = Object.keys(JOG_NEV).map(nev => {
+        const mezo = JOG_NEV[nev];
+        return '<label><input type="checkbox" disabled' + (user[mezo] ? ' checked' : '') + '> ' + esc(nev) + '</label>';
+      }).join('');
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + esc(user.nev) + '</td><td>' + esc(user.felhasznalonev) + '</td><td>'
+        + esc(SZEREP[user.szerep] || user.szerep) + '</td><td>' + esc(TEMAK[user.tema] || '') + '</td><td>'
+        + esc(user.utolso_belepes || '–') + '</td><td><div class="jog-lista">' + jogok + '</div></td>';
+      tabla.appendChild(tr);
+    });
+  }
+
+  function szerkeszt() {
+    const user = lista.find(u => String(u.id) === select.value);
+    if (user) fiokTolto(panel, user);
+  }
+
+  async function betolt() {
+    const valasz = await apiCall('/api/felhasznalok');
+    if (!valasz.ok) return alert(valasz.json.error || 'A fiókok nem tölthetők');
+    lista = valasz.json.data;
+    const regi = select.value;
+    select.innerHTML = '';
+    lista.forEach(user => {
+      const op = document.createElement('option');
+      op.value = user.id;
+      op.textContent = user.nev + ' · ' + (SZEREP[user.szerep] || user.szerep);
+      select.appendChild(op);
+    });
+    if ([...select.options].some(o => o.value === regi)) select.value = regi;
+    tablazat();
+    szerkeszt();
+  }
+
+  select.addEventListener('change', szerkeszt);
+  panel.querySelector('.btn-warning').addEventListener('click', async () => {
+    const nevMezo = panel.querySelector('input[id$="-nev"]');
+    const userMezo = panel.querySelector('input[id$="-user"]');
+    const jelszoMezo = panel.querySelector('input[type="password"]');
+    if (!kotelezo(nevMezo) || !kotelezo(userMezo)) return;
+    if (jelszoMezo.value && jelszoMezo.value.length < 6) {
+      alert('A jelszó legalább 6 karakter legyen');
+      jelszoMezo.focus();
+      return;
+    }
+    const radioNev = panel.querySelector('input[type="radio"]').name;
+    const body = Object.assign({
+      nev: panel.querySelector('input[id$="-nev"]').value,
+      felhasznalonev: panel.querySelector('input[id$="-user"]').value,
+      jelszo: panel.querySelector('input[type="password"]').value,
+      tema: temaSorszam(radioNev)
+    }, jogolvas(panel));
+    const { ok, json } = await jsonKuld('/api/felhasznalok/' + select.value, 'PUT', body);
+    if (!ok) return alert(json.error || 'Sikertelen mentés');
+    alert(json.message);
+    betolt();
+  });
+  panel.querySelector('.btn-outline-danger').addEventListener('click', async () => {
+    const { ok, json } = await apiCall('/api/felhasznalok/' + select.value, { method: 'DELETE' });
+    if (!ok) return alert(json.error || 'Sikertelen törlés');
+    betolt();
+  });
+  const uj = document.querySelectorAll('details')[2];
+  uj.querySelector('button').addEventListener('click', async () => {
+    if (!kotelezo(document.getElementById('uj-nev'))) return;
+    if (!kotelezo(document.getElementById('uj-user'))) return;
+    if (!kotelezo(document.getElementById('uj-pass'))) return;
+    if (document.getElementById('uj-pass').value.length < 6) {
+      alert('A jelszó legalább 6 karakter legyen');
+      document.getElementById('uj-pass').focus();
+      return;
+    }
+    const body = Object.assign({
+      nev: document.getElementById('uj-nev').value,
+      felhasznalonev: document.getElementById('uj-user').value,
+      jelszo: document.getElementById('uj-pass').value,
+      tema: temaSorszam('tema-uj')
+    }, jogolvas(uj));
+    const { ok, json } = await jsonKuld('/api/felhasznalok', 'POST', body);
+    if (!ok) return alert(json.error || 'Sikertelen létrehozás');
+    alert(json.message);
+    document.getElementById('uj-nev').value = '';
+    document.getElementById('uj-user').value = '';
+    document.getElementById('uj-pass').value = '';
+    betolt();
+  });
+  betolt();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  kapcsolat();
+  initFelhasznalo();
+});
+</script>
+</body>
+</html>

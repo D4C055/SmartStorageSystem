@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <script src="/tema.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Leltár</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/colors.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#tartalom">Ugrás a tartalomra</a>
+  <header class="fejlec">
+    <span class="allapot allapot-jel allapot-ok"><i class="bi bi-wifi" aria-hidden="true"></i> Online</span>
+    <h1 class="oldal-cim">Leltár</h1>
+    <a class="btn btn-warning nagy-gomb fejlec-menu" href="/private/menu.html"><i class="bi bi-grid-fill" aria-hidden="true"></i> Menü</a>
+  </header>
+  <main id="tartalom" class="container fo">
+    <div class="munka">
+      <div class="valasz">
+        <label class="form-label" for="leltar-kod">Olvasó</label>
+        <input class="form-control" id="leltar-kod" value="SKU:TK-L-204">
+        <div class="form-text">Olvassa be a cikk kódját, vagy válassza ki a polcot a listából.</div>
+        <label class="form-label" for="polc">Polc</label>
+        <select class="form-select" id="polc">
+          <option selected>B-02-1 · Télikabát L</option>
+          <option>A-02-1 · Munkakesztyű L</option>
+          <option>B-03-2 · Pótalkatrész</option>
+        </select>
+        <div class="lapok">
+          <section class="lap">
+            <section class="kartya">
+              <p class="csoport">B-02-1 · TK-L-204</p>
+              <h2>Télikabát L</h2>
+              <p>Nyilvántartott 130 db</p>
+              <div class="lepteto mb-3">
+                <button type="button" class="btn btn-outline-secondary nagy-gomb" aria-label="Kevesebb">−</button>
+                <div class="mennyiseg" aria-label="Számolt mennyiség">120</div>
+                <button type="button" class="btn btn-outline-secondary nagy-gomb" aria-label="Több">+</button>
+              </div>
+              <p class="osszegzes"><span>Eltérés</span><span class="text-danger">−10</span></p>
+              <button type="button" class="btn btn-warning nagy-gomb w-100"><i class="bi bi-pencil-square" aria-hidden="true"></i> Igazítás</button>
+            </section>
+          </section>
+          <section class="lap">
+            <section class="kartya">
+              <p class="csoport">A-02-1 · MK-L-204</p>
+              <h2>Munkakesztyű L</h2>
+              <p>Nyilvántartott 6 db</p>
+              <div class="lepteto mb-3">
+                <button type="button" class="btn btn-outline-secondary nagy-gomb" aria-label="Kevesebb">−</button>
+                <div class="mennyiseg" aria-label="Számolt mennyiség">8</div>
+                <button type="button" class="btn btn-outline-secondary nagy-gomb" aria-label="Több">+</button>
+              </div>
+              <p class="osszegzes"><span>Eltérés</span><span>+2</span></p>
+              <button type="button" class="btn btn-warning nagy-gomb w-100"><i class="bi bi-pencil-square" aria-hidden="true"></i> Igazítás</button>
+            </section>
+          </section>
+          <section class="lap">
+            <section class="kartya">
+              <p class="csoport">B-03-2</p>
+              <h2>Pótalkatrész</h2>
+              <p>Nyilvántartott 12 db</p>
+              <div class="lepteto mb-3">
+                <button type="button" class="btn btn-outline-secondary nagy-gomb" aria-label="Kevesebb">−</button>
+                <div class="mennyiseg" aria-label="Számolt mennyiség">9</div>
+                <button type="button" class="btn btn-outline-secondary nagy-gomb" aria-label="Több">+</button>
+              </div>
+              <p class="osszegzes"><span>Eltérés</span><span class="text-danger">−3</span></p>
+              <button type="button" class="btn btn-warning nagy-gomb w-100"><i class="bi bi-pencil-square" aria-hidden="true"></i> Igazítás</button>
+            </section>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/script.js"></script>
+<script>
+async function initLeltar() {
+  await belepett();
+  const valasz = document.querySelector('.valasz');
+  const panel = egyPanel(valasz);
+  const select = document.getElementById('polc');
+  const kartya = panel.querySelector('.kartya');
+  let sorok = [];
+
+  function mutat() {
+    const sor = sorok.find(s => select.value === s.cikk_id + '-' + s.tarhely_id);
+    if (!sor) {
+      kartya.querySelector('h2').textContent = 'Nincs készlet';
+      return;
+    }
+    kartya.querySelector('.csoport').textContent = sor.polc + ' · ' + sor.cikkszam;
+    kartya.querySelector('h2').textContent = sor.nev;
+    kartya.querySelector('h2').nextElementSibling.textContent = 'Nyilvántartott ' + sor.mennyiseg + ' db';
+    const qty = kartya.querySelector('.mennyiseg');
+    qty.textContent = sor.mennyiseg;
+    eltérés();
+  }
+
+  function eltérés() {
+    const sor = sorok.find(s => select.value === s.cikk_id + '-' + s.tarhely_id);
+    const szamolt = Number(kartya.querySelector('.mennyiseg').textContent);
+    const diff = sor ? szamolt - Number(sor.mennyiseg) : 0;
+    const hely = kartya.querySelector('.osszegzes span:last-child');
+    hely.textContent = (diff > 0 ? '+' : '') + diff;
+    hely.className = diff < 0 ? 'text-danger' : '';
+  }
+
+  async function betolt() {
+    const valaszApi = await apiCall('/api/leltar');
+    if (!valaszApi.ok) return;
+    sorok = valaszApi.json.data;
+    select.innerHTML = '';
+    sorok.forEach(sor => {
+      const op = document.createElement('option');
+      op.value = sor.cikk_id + '-' + sor.tarhely_id;
+      op.textContent = sor.polc + ' · ' + sor.nev;
+      select.appendChild(op);
+    });
+    mutat();
+  }
+
+  select.addEventListener('change', mutat);
+  document.getElementById('leltar-kod').addEventListener('change', () => {
+    const kod = tiszta(document.getElementById('leltar-kod').value);
+    const talalt = sorok.find(s => tiszta(s.kod) === kod || s.cikkszam === kod || s.kod === document.getElementById('leltar-kod').value.trim());
+    if (!talalt) return alert('Nincs ilyen cikk a leltárlistában');
+    select.value = talalt.cikk_id + '-' + talalt.tarhely_id;
+    mutat();
+  });
+  billentyu(kartya);
+  kartya.querySelector('.mennyiseg').addEventListener('valtozas', eltérés);
+  gombSzoveg('Igazítás').addEventListener('click', async () => {
+    if (!kotelezo(select)) return;
+    const [cikkId, tarhelyId] = select.value.split('-');
+    const { ok, json } = await jsonKuld('/api/leltar', 'POST', {
+      cikk_id: Number(cikkId),
+      tarhely_id: Number(tarhelyId),
+      szamolt: Number(kartya.querySelector('.mennyiseg').textContent)
+    });
+    if (!ok) return alert(json.error || 'Sikertelen igazítás');
+    alert(json.message);
+    betolt();
+  });
+  betolt();
+}
+
+function tiszta(kod) {
+  return String(kod || '').trim().replace(/^(SKU:|LOC:|USR:)/i, '');
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  kapcsolat();
+  initLeltar();
+});
+</script>
+</body>
+</html>

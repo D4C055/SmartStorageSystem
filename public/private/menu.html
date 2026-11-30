@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="hu" class="menu-var">
+<head>
+  <script src="/tema.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Menü</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/colors.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#tartalom">Ugrás a tartalomra</a>
+  <header class="fejlec">
+    <span class="allapot allapot-jel allapot-ok"><i class="bi bi-wifi" aria-hidden="true"></i> Online</span>
+    <h1 class="oldal-cim">Menü</h1>
+    <a class="btn btn-warning nagy-gomb fejlec-menu" href="/private/menu.html"><i class="bi bi-grid-fill" aria-hidden="true"></i> Menü</a>
+  </header>
+  <main id="tartalom" class="container fo">
+    <h2 class="csoport">Műszak</h2>
+    <ul class="menu-kiemelt">
+      <li>
+        <a class="btn btn-warning nagy-gomb menu-pont" href="/private/bevetel.html" data-modul="bevetel">
+          <span class="menu-ikon"><i class="bi bi-box-arrow-in-down" aria-hidden="true"></i></span>
+          <span class="menu-szoveg"><strong>Bevételezés</strong><small>Beérkezés betárolása</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li>
+        <a class="btn btn-warning nagy-gomb menu-pont" href="/private/kiszedes.html" data-modul="kiszedes">
+          <span class="menu-ikon"><i class="bi bi-basket" aria-hidden="true"></i></span>
+          <span class="menu-szoveg"><strong>Kiszedés</strong><small>Webshop és bolti összekészítés</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+      </li>
+    </ul>
+    <h2 class="csoport">Készlet</h2>
+    <ul class="menu">
+      <li>
+        <a class="btn nagy-gomb menu-pont" href="/private/cikk.html" data-modul="cikk">
+          <span class="menu-ikon"><i class="bi bi-plus-square" aria-hidden="true"></i></span>
+          <span class="menu-szoveg"><strong>Új cikk</strong><small>Cikktörzs és nyitókészlet</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li>
+        <a class="btn nagy-gomb menu-pont" href="/private/admin/tarhely.html" data-modul="tarhely">
+          <span class="menu-ikon"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i></span>
+          <span class="menu-szoveg"><strong>Tárhelyek</strong><small>Sor, oszlop, szint, átpakolás</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li>
+        <a class="btn nagy-gomb menu-pont" href="/private/leltar.html" data-modul="leltar">
+          <span class="menu-ikon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span>
+          <span class="menu-szoveg"><strong>Leltár</strong><small>Számlálás és igazítás</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li>
+        <a class="btn nagy-gomb menu-pont" href="/private/admin/cimke.html" data-modul="cimke">
+          <span class="menu-ikon"><i class="bi bi-qr-code" aria-hidden="true"></i></span>
+          <span class="menu-szoveg"><strong>Címkézés</strong><small>Polc, cikk, dolgozó</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+      </li>
+    </ul>
+    <h2 class="csoport">Áttekintés</h2>
+    <ul class="menu">
+      <li>
+        <a class="btn nagy-gomb menu-pont" href="/private/kimutatas.html" data-modul="kimutatas">
+          <span class="menu-ikon"><i class="bi bi-bar-chart" aria-hidden="true"></i></span>
+          <span class="menu-szoveg"><strong>Kimutatások</strong><small>Készlet és teljesítmény</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li>
+        <a class="btn nagy-gomb menu-pont" href="/private/figyelmezes.html" data-modul="figyelmezes">
+          <span class="menu-ikon"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></span>
+          <span class="menu-szoveg"><strong>Készletfigyelés</strong><small>Határ és szezon</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li>
+        <a class="btn nagy-gomb menu-pont" href="/private/admin/webshop.html" data-modul="webshop">
+          <span class="menu-ikon"><i class="bi bi-shop" aria-hidden="true"></i></span>
+          <span class="menu-szoveg"><strong>Webshop</strong><small>Foglalás és prioritás</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+      </li>
+    </ul>
+    <h2 class="csoport">Irányítás</h2>
+    <ul class="menu">
+      <li>
+        <a class="btn nagy-gomb menu-pont" href="/private/admin/felhasznalo.html" data-modul="felhasznalo">
+          <span class="menu-ikon"><i class="bi bi-people" aria-hidden="true"></i></span>
+          <span class="menu-szoveg"><strong>Felhasználók</strong><small>Fiók és jogosultság</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li>
+        <a class="btn nagy-gomb menu-pont" href="/private/admin/naplo.html" data-modul="naplo">
+          <span class="menu-ikon"><i class="bi bi-clock-history" aria-hidden="true"></i></span>
+          <span class="menu-szoveg"><strong>Műveleti napló</strong><small>Időszak visszaállítása</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li>
+        <a class="btn nagy-gomb menu-pont" href="/private/admin/szinkron.html" data-modul="szinkron">
+          <span class="menu-ikon"><i class="bi bi-cloud-slash" aria-hidden="true"></i></span>
+          <span class="menu-szoveg"><strong>Szinkronizálás</strong><small>Helyi sor és kapcsolat</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+      </li>
+    </ul>
+    <a class="btn nagy-gomb menu-pont mb-2" href="/private/beallitasok.html" data-modul="beallitas">
+      <span class="menu-ikon"><i class="bi bi-gear" aria-hidden="true"></i></span>
+      <span class="menu-szoveg"><strong>Beállítások</strong><small>Fiók, cég és téma</small></span>
+      <i class="bi bi-chevron-right" aria-hidden="true"></i>
+    </a>
+    <div class="vissza">
+      <a class="btn btn-outline-secondary nagy-gomb" href="/profil.html"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Kilépés</a>
+    </div>
+  </main>
+  <script src="/script.js"></script>
+<script>
+function menuJog(user) {
+  document.querySelectorAll('[data-modul]').forEach(a => {
+    const mezo = JOG_CIM[a.dataset.modul];
+    if (!mezo) return;
+    if (!user[mezo]) {
+      const li = a.closest('li');
+      if (li) li.remove();
+      else a.remove();
+    }
+  });
+  document.querySelectorAll('ul.menu, ul.menu-kiemelt').forEach(ul => {
+    if (!ul.querySelector('li')) {
+      const cim = ul.previousElementSibling;
+      if (cim && cim.classList.contains('csoport')) cim.remove();
+      ul.remove();
+    }
+  });
+}
+
+async function initMenu() {
+  const adat = await belepett();
+  if (!adat || !adat.user) {
+    location.href = '/profil.html';
+    return;
+  }
+  menuJog(adat.user);
+  const kilepes = gombSzoveg('Kilépés');
+  if (kilepes) {
+    kilepes.addEventListener('click', async (e) => {
+      e.preventDefault();
+      await apiCall('/api/kilepes', { method: 'POST' });
+      location.href = '/profil.html';
+    });
+  }
+  document.documentElement.classList.add('kesz');
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  kapcsolat();
+  initMenu();
+});
+</script>
+</body>
+</html>

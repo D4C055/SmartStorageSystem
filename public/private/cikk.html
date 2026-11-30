@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <script src="/tema.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Új cikk</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/colors.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#tartalom">Ugrás a tartalomra</a>
+  <header class="fejlec">
+    <span class="allapot allapot-jel allapot-ok"><i class="bi bi-wifi" aria-hidden="true"></i> Online</span>
+    <h1 class="oldal-cim">Új cikk</h1>
+    <a class="btn btn-warning nagy-gomb fejlec-menu" href="/private/menu.html"><i class="bi bi-grid-fill" aria-hidden="true"></i> Menü</a>
+  </header>
+  <main id="tartalom" class="container fo">
+    <div class="oszlop">
+    <section class="kartya">
+      <div class="row g-3">
+        <div class="col-md-8">
+          <label class="form-label" for="pname">Megnevezés</label>
+          <input class="form-control" id="pname" value="Télikabát XL">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="psku">Cikkszám</label>
+          <input class="form-control" id="psku" value="TK-XL-118">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="pbarcode">Vonalkód</label>
+          <input class="form-control" id="pbarcode" value="5991234567890">
+          <div class="form-text">Olvassa be a vonalkódot, vagy írja be kézzel.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="pshelf">Kezdő tárhely</label>
+          <input class="form-control" id="pshelf" value="B-02-1">
+          <div class="form-text">Olvassa be a polc kódját, vagy írja be kézzel.</div>
+        </div>
+        <div class="col-12">
+          <p class="csoport mb-2">Mértékegység</p>
+          <div class="savok">
+            <label class="ful"><input type="radio" name="unit" checked><span>db</span></label>
+            <label class="ful"><input type="radio" name="unit"><span>doboz</span></label>
+            <label class="ful"><input type="radio" name="unit"><span>pár</span></label>
+            <label class="ful"><input type="radio" name="unit"><span>méter</span></label>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label" for="pmin">Minimumkészlet</label>
+          <input class="form-control" id="pmin" inputmode="numeric" value="8">
+          <div class="form-text">Ez alatt jelez a készletfigyelés.</div>
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label" for="popen">Kezdőkészlet</label>
+          <input class="form-control" id="popen" inputmode="numeric" value="6">
+        </div>
+      </div>
+      <p class="mt-3 mb-0"><strong>Rögzítendő:</strong> Télikabát XL · TK-XL-118 · B-02-1 · nyitó 6 db · minimum 8 db</p>
+      <div class="d-grid gap-2 d-md-flex mt-3">
+        <button type="button" class="btn btn-warning nagy-gomb flex-md-fill"><i class="bi bi-check2-circle" aria-hidden="true"></i> Cikk mentése</button>
+        <a class="btn btn-outline-primary nagy-gomb flex-md-fill" href="/private/admin/cimke.html"><i class="bi bi-qr-code" aria-hidden="true"></i> Címke</a>
+      </div>
+    </section>
+    </div>
+  </main>
+  <script src="/script.js"></script>
+<script>
+function egysegErtek() {
+  const be = document.querySelector('input[name="unit"]:checked');
+  const s = be.parentElement.querySelector('span').textContent.trim();
+  if (s === 'pár') return 'par';
+  if (s === 'méter') return 'meter';
+  return s;
+}
+
+function rogzitendo() {
+  const sor = document.querySelector('.kartya p strong');
+  if (!sor) return;
+  const p = sor.parentElement;
+  p.innerHTML = '<strong>Rögzítendő:</strong> '
+    + esc(document.getElementById('pname').value)
+    + ' · ' + esc(document.getElementById('psku').value)
+    + ' · ' + esc(document.getElementById('pshelf').value)
+    + ' · nyitó ' + esc(document.getElementById('popen').value) + ' db'
+    + ' · minimum ' + esc(document.getElementById('pmin').value) + ' db';
+}
+
+function initCikk() {
+  belepett();
+  ['pname', 'psku', 'pshelf', 'popen', 'pmin'].forEach(id => {
+    document.getElementById(id).addEventListener('input', rogzitendo);
+  });
+  rogzitendo();
+  gombSzoveg('Cikk mentése').addEventListener('click', async () => {
+    const nev = document.getElementById('pname');
+    const cikkszam = document.getElementById('psku');
+    const vonalkod = document.getElementById('pbarcode');
+    const polc = document.getElementById('pshelf');
+    const minimum = document.getElementById('pmin');
+    const nyito = document.getElementById('popen');
+    if (!kotelezo(nev) || !kotelezo(cikkszam) || !kotelezo(vonalkod) || !kotelezo(polc)) return;
+    if (egeszMezo(minimum) === null || egeszMezo(nyito) === null) return;
+    const { ok, json } = await jsonKuld('/api/cikkek', 'POST', {
+      nev: document.getElementById('pname').value,
+      cikkszam: document.getElementById('psku').value,
+      vonalkod: document.getElementById('pbarcode').value,
+      polc: document.getElementById('pshelf').value,
+      mertekegyseg: egysegErtek(),
+      minimum: Number(document.getElementById('pmin').value),
+      nyito: Number(document.getElementById('popen').value)
+    });
+    if (!ok) return alert(json.error || 'Sikertelen mentés');
+    alert(json.message + ' · ' + json.data.kod);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  kapcsolat();
+  initCikk();
+});
+</script>
+</body>
+</html>

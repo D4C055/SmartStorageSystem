@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <script src="/tema.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Webshop</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/colors.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#tartalom">Ugrás a tartalomra</a>
+  <header class="fejlec">
+    <span class="allapot allapot-jel allapot-ok"><i class="bi bi-wifi" aria-hidden="true"></i> Online</span>
+    <h1 class="oldal-cim">Webshop</h1>
+    <a class="btn btn-warning nagy-gomb fejlec-menu" href="/private/menu.html"><i class="bi bi-grid-fill" aria-hidden="true"></i> Menü</a>
+  </header>
+  <main id="tartalom" class="container fo">
+
+    <div class="mutatok mb-3">
+      <div class="mutato"><span>Kapcsolat</span><b class="text-success">Aktív</b><span>utolsó egyeztetés 18:40</span></div>
+      <div class="mutato"><span>Foglalt tétel</span><b>4</b><span>két nyitott rendelésben</span></div>
+      <div class="mutato"><span>Szabadon látható</span><b>182</b><span>cikkszám a shopnak</span></div>
+    </div>
+
+    <div class="oszlop">
+    <div class="varosor">
+      <article class="is-stop">
+        <div><strong>WS-8831</strong><div>3 tétel · foglalva</div></div>
+        <div>4 csavar M8, 1 télikabát M, 2 láthatósági mellény. A szabad készlet ennyivel kevesebb.</div>
+        <span class="badge text-bg-warning">Sürgős</span>
+      </article>
+      <article class="is-wait">
+        <div><strong>WS-8790</strong><div>1 tétel · foglalva</div></div>
+        <div>1 sisak · A-02-2. A shop nem küldött magasabb prioritást.</div>
+        <button type="button" class="btn btn-warning nagy-gomb"><i class="bi bi-arrow-up-circle" aria-hidden="true"></i> Prioritás növelése</button>
+      </article>
+    </div>
+    <aside class="kartya">
+      <h2>Foglalás</h2>
+      <p>A rendelés a szabad készletből foglal, és a kiszedésbe kerül.</p>
+      <a class="btn btn-warning nagy-gomb w-100" href="/private/kiszedes.html"><i class="bi bi-basket" aria-hidden="true"></i> Kiszedés</a>
+    </aside>
+    </div>
+  </main>
+  <script src="/script.js"></script>
+<script>
+async function initWebshop() {
+  await belepett();
+  async function betolt() {
+    const valasz = await apiCall('/api/webshop');
+    if (!valasz.ok) return;
+    const d = valasz.json.data;
+    const kpi = document.querySelectorAll('.mutato');
+    kpi[0].querySelector('b').textContent = 'Aktív';
+    kpi[0].querySelectorAll('span')[1].textContent = d.egyeztetes ? ('utolsó egyeztetés ' + idoRovid(d.egyeztetes)) : 'még nem volt egyeztetés';
+    kpi[1].querySelector('b').textContent = d.foglalt;
+    kpi[1].querySelectorAll('span')[1].textContent = d.rendelesek.length + ' nyitott rendelésben';
+    kpi[2].querySelector('b').textContent = d.lathato ? d.szabad : 'rejtett';
+    const queue = document.querySelector('.varosor');
+    if (!d.rendelesek.length) {
+      queue.innerHTML = '<p class="mb-0">Nincs nyitott rendelés.</p>';
+      return;
+    }
+    queue.innerHTML = d.rendelesek.map(r => {
+      const szoveg = r.tetelek.map(t => t.mennyiseg + ' ' + t.nev).join(', ');
+      const surgos = r.prioritas > 0
+        ? '<span class="badge text-bg-warning">Sürgős</span>'
+        : '<button type="button" class="btn btn-warning nagy-gomb" data-id="' + r.id + '"><i class="bi bi-arrow-up-circle" aria-hidden="true"></i> Prioritás növelése</button>';
+      return '<article class="' + (r.prioritas > 0 ? 'is-stop' : 'is-wait') + '"><div><strong>' + esc(r.azonosito)
+        + '</strong><div>' + r.tetelek.length + ' tétel · ' + esc(r.allapot) + '</div></div><div>'
+        + esc(szoveg) + '</div>' + surgos + '</article>';
+    }).join('');
+  }
+  document.querySelector('.varosor').addEventListener('click', async (e) => {
+    const gomb = e.target.closest('button[data-id]');
+    if (!gomb) return;
+    const { ok, json } = await apiCall('/api/webshop/' + gomb.dataset.id + '/prioritas', { method: 'POST' });
+    if (!ok) return alert(json.error || 'Sikertelen módosítás');
+    betolt();
+  });
+  betolt();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  kapcsolat();
+  initWebshop();
+});
+</script>
+</body>
+</html>

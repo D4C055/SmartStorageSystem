@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Belépés kóddal</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/colors.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="fejlec fejlec-kapu">
+    <strong class="ceg-nev">Északi Raktár Kft.</strong>
+    <button type="button" class="btn btn-outline-light kijelent" id="ceg-ki-nyit">Cég kijelentkeztetése</button>
+  </header>
+  <main class="olvaso-lap">
+    <h1>Belépés kóddal</h1>
+    <div class="olvaso">
+      <i class="bi bi-qr-code-scan" aria-hidden="true"></i>
+      <strong>Dolgozói kód</strong>
+    </div>
+    <label class="form-label" for="kod">Olvasó</label>
+    <input class="form-control" id="kod" value="USR:anna.kovacs" autocomplete="off">
+    <a class="btn btn-warning nagy-gomb" href="/private/menu.html"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Belépés</a>
+    <a class="btn btn-outline-secondary nagy-gomb" href="/profil.html">Jelszóval</a>
+    <div id="ceg-ki" class="mt-3" hidden>
+      <label class="form-label" for="fofiok">Főfiók jelszava</label>
+      <input class="form-control mb-3" id="fofiok" type="password" autocomplete="off">
+      <button type="button" class="btn btn-outline-danger nagy-gomb w-100" id="ceg-ki-gomb">Cég kijelentkeztetése</button>
+    </div>
+  </main>
+  <script src="/script.js"></script>
+<script>
+async function initKod() {
+  const { ok, json } = await apiCall('/api/auth/me');
+  if (ok && json.data.ceg) {
+    const ceg = document.querySelector('.ceg-nev');
+    if (ceg) ceg.textContent = json.data.ceg.nev;
+  }
+  const belepes = gombSzoveg('Belépés');
+  if (belepes) {
+    belepes.addEventListener('click', async (e) => {
+      e.preventDefault();
+      if (!kotelezo(document.getElementById('kod'))) return;
+      const valasz = await jsonKuld('/api/belepes-kod', 'POST', {
+        kod: document.getElementById('kod').value
+      });
+      if (!valasz.ok) return alert(valasz.json.error || 'Sikertelen belépés');
+      location.href = valasz.json.redirect;
+    });
+  }
+  cegKijelentkeztetes();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  kapcsolat();
+  initKod();
+});
+</script>
+</body>
+</html>

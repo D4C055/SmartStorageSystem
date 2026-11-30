@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <script src="/tema.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Tárhelyek</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/colors.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#tartalom">Ugrás a tartalomra</a>
+  <header class="fejlec">
+    <span class="allapot allapot-jel allapot-ok"><i class="bi bi-wifi" aria-hidden="true"></i> Online</span>
+    <h1 class="oldal-cim">Tárhelyek</h1>
+    <a class="btn btn-warning nagy-gomb fejlec-menu" href="/private/menu.html"><i class="bi bi-grid-fill" aria-hidden="true"></i> Menü</a>
+  </header>
+  <main id="tartalom" class="container fo">
+
+    <ul class="jelmagyarazat">
+      <li><i style="background: var(--siker)"></i> Készlet rendben</li>
+      <li><i style="background: var(--figyelmeztetes)"></i> Határ alatt</li>
+      <li><i style="background: var(--vonal)"></i> Üres polc</li>
+    </ul>
+
+    <div class="valasz mb-3">
+      <label class="form-label" for="szint">Szint</label>
+      <select class="form-select" id="szint">
+        <option selected>Szint 1</option>
+        <option>Szint 2</option>
+      </select>
+      <div class="lapok">
+        <section class="lap">
+          <div class="oszlop">
+          <div class="kartya mb-3">
+            <div class="terkep-fej"><span></span><span>01</span><span>02</span><span>03</span></div>
+            <div class="terkep-sor">
+              <span class="sor-nev">A</span>
+              <label class="polc ok"><input type="radio" name="src1" id="b-a11"><span>A-01-1</span><small>48 db</small></label>
+              <label class="polc low"><input type="radio" name="src1" id="b-a21" checked><span>A-02-1</span><small>6 db</small></label>
+              <label class="polc empty"><input type="radio" name="src1" id="b-a31"><span>A-03-1</span><small>üres</small></label>
+            </div>
+            <div class="terkep-sor">
+              <span class="sor-nev">B</span>
+              <label class="polc ok"><input type="radio" name="src1" id="b-b11"><span>B-01-1</span><small>15 db</small></label>
+              <label class="polc low"><input type="radio" name="src1" id="b-b21"><span>B-02-1</span><small>4 db</small></label>
+              <label class="polc ok"><input type="radio" name="src1" id="b-b31"><span>B-03-1</span><small>120 db</small></label>
+            </div>
+          </div>
+          <section class="kartya">
+            <h2>Átpakolás</h2>
+            <p class="kijeloles"></p>
+            <div class="lepteto mb-3">
+              <button type="button" class="btn btn-outline-secondary nagy-gomb" aria-label="Kevesebb">−</button>
+              <div class="mennyiseg" aria-label="Átpakolandó mennyiség">6</div>
+              <button type="button" class="btn btn-outline-secondary nagy-gomb" aria-label="Több">+</button>
+            </div>
+            <label class="form-label" for="cel1">Cél</label>
+            <select class="form-select mb-3" id="cel1">
+              <option selected>Ideiglenes zóna</option>
+              <option>A-01-1</option>
+              <option>A-03-1</option>
+              <option>B-01-1</option>
+              <option>B-03-1</option>
+            </select>
+            <button type="button" class="btn btn-warning nagy-gomb w-100"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> Átpakolás</button>
+          </section>
+          </div>
+        </section>
+        <section class="lap">
+          <div class="oszlop">
+          <div class="kartya mb-3">
+            <div class="terkep-fej"><span></span><span>01</span><span>02</span><span>03</span></div>
+            <div class="terkep-sor">
+              <span class="sor-nev">A</span>
+              <label class="polc empty"><input type="radio" name="src2" id="b-a12"><span>A-01-2</span><small>üres</small></label>
+              <label class="polc ok"><input type="radio" name="src2" id="b-a22" checked><span>A-02-2</span><small>22 db</small></label>
+              <label class="polc empty"><input type="radio" name="src2" id="b-a32"><span>A-03-2</span><small>üres</small></label>
+            </div>
+            <div class="terkep-sor">
+              <span class="sor-nev">B</span>
+              <label class="polc ok"><input type="radio" name="src2" id="b-b12"><span>B-01-2</span><small>30 db</small></label>
+              <label class="polc empty"><input type="radio" name="src2" id="b-b22"><span>B-02-2</span><small>üres</small></label>
+              <label class="polc low"><input type="radio" name="src2" id="b-b32"><span>B-03-2</span><small>9 db</small></label>
+            </div>
+          </div>
+          <section class="kartya">
+            <h2>Átpakolás</h2>
+            <p class="kijeloles"></p>
+            <div class="lepteto mb-3">
+              <button type="button" class="btn btn-outline-secondary nagy-gomb" aria-label="Kevesebb">−</button>
+              <div class="mennyiseg" aria-label="Átpakolandó mennyiség">22</div>
+              <button type="button" class="btn btn-outline-secondary nagy-gomb" aria-label="Több">+</button>
+            </div>
+            <label class="form-label" for="cel2">Cél</label>
+            <select class="form-select mb-3" id="cel2">
+              <option selected>Ideiglenes zóna</option>
+              <option>A-01-2</option>
+              <option>A-03-2</option>
+              <option>B-01-2</option>
+              <option>B-02-2</option>
+            </select>
+            <button type="button" class="btn btn-warning nagy-gomb w-100"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> Átpakolás</button>
+          </section>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="kartya zona mb-3">
+      <h2>Ideiglenes zóna</h2>
+      <p class="mb-0"><strong>Télikabát L · 2 db</strong> · B-02-1-ről · 2026. 11. 18. 11:05</p>
+    </section>
+
+    <section class="kartya">
+      <h2>Bővítés</h2>
+      <p>Most 2 sor · 3 oszlop · 2 szint.</p>
+      <div class="d-grid gap-2 d-md-flex">
+        <button type="button" class="btn btn-outline-secondary nagy-gomb flex-md-fill"><i class="bi bi-plus-lg" aria-hidden="true"></i> Sor</button>
+        <button type="button" class="btn btn-outline-secondary nagy-gomb flex-md-fill"><i class="bi bi-plus-lg" aria-hidden="true"></i> Oszlop</button>
+        <button type="button" class="btn btn-outline-secondary nagy-gomb flex-md-fill"><i class="bi bi-plus-lg" aria-hidden="true"></i> Szint</button>
+      </div>
+    </section>
+
+  </main>
+  <script src="/script.js"></script>
+<script>
+async function initTarhely() {
+  await belepett();
+  const valasz = document.querySelector('.valasz');
+  const panel = egyPanel(valasz);
+  const select = document.getElementById('szint');
+  let adatok = [];
+
+  function rajzol() {
+    const szint = Number(select.value);
+    const polcok = adatok.filter(t => !t.ideiglenes && Number(t.szint) === szint);
+    const sorok = [...new Set(adatok.filter(t => !t.ideiglenes).map(t => t.sor))].sort();
+    const oszlopok = [...new Set(adatok.filter(t => !t.ideiglenes).map(t => t.oszlop))].sort((a, b) => a - b);
+    const terkep = panel.querySelector('.kartya');
+    if (!polcok.length && !sorok.length) {
+      terkep.innerHTML = '<p class="mb-0">Még nincs polc. A bővítés gombokkal lehet sort, oszlopot és szintet hozzáadni.</p>';
+    } else {
+      let html = '<div class="terkep-fej"><span></span>';
+      oszlopok.forEach(o => { html += '<span>' + String(o).padStart(2, '0') + '</span>'; });
+      html += '</div>';
+      sorok.forEach(sor => {
+        html += '<div class="terkep-sor"><span class="sor-nev">' + esc(sor) + '</span>';
+        oszlopok.forEach(oszlop => {
+          const p = polcok.find(x => x.sor === sor && Number(x.oszlop) === Number(oszlop));
+          if (!p) {
+            html += '<span></span>';
+            return;
+          }
+          const allapot = Number(p.mennyiseg) === 0 ? 'empty' : (Number(p.hiany) > 0 ? 'low' : 'ok');
+          const felirat = Number(p.mennyiseg) === 0 ? 'üres' : p.mennyiseg + ' db';
+          html += '<label class="polc ' + allapot + '"><input type="radio" name="src" value="' + p.id + '"><span>'
+            + esc(p.kod) + '</span><small>' + felirat + '</small></label>';
+        });
+        html += '</div>';
+      });
+      terkep.innerHTML = html;
+    }
+    const cel = panel.querySelector('select');
+    const ideiglenes = adatok.find(t => t.ideiglenes);
+    cel.innerHTML = '';
+    if (ideiglenes) {
+      const op = document.createElement('option');
+      op.value = ideiglenes.id;
+      op.textContent = 'Ideiglenes zóna';
+      cel.appendChild(op);
+    }
+    adatok.filter(t => !t.ideiglenes).forEach(t => {
+      const op = document.createElement('option');
+      op.value = t.id;
+      op.textContent = t.kod;
+      cel.appendChild(op);
+    });
+  }
+
+  async function betolt() {
+    const valaszApi = await apiCall('/api/tarhelyek');
+    if (!valaszApi.ok) return alert(valaszApi.json.error || 'A tárhelyek nem tölthetők');
+    adatok = valaszApi.json.data;
+    const szintek = [...new Set(adatok.filter(t => !t.ideiglenes).map(t => t.szint))].sort((a, b) => a - b);
+    const regi = select.value;
+    select.innerHTML = '';
+    szintek.forEach(sz => {
+      const op = document.createElement('option');
+      op.value = sz;
+      op.textContent = 'Szint ' + sz;
+      select.appendChild(op);
+    });
+    if (!szintek.length) {
+      const op = document.createElement('option');
+      op.value = '1';
+      op.textContent = 'Szint 1';
+      select.appendChild(op);
+    } else if (szintek.map(String).includes(regi)) {
+      select.value = regi;
+    }
+    const zona = document.querySelector('.zona p');
+    if (valaszApi.json.zona) zona.textContent = valaszApi.json.zona.reszlet;
+    else zona.textContent = 'Az ideiglenes zóna üres.';
+    const meret = [...document.querySelectorAll('section.kartya')].find(s => {
+      const cim = s.querySelector('h2');
+      return cim && cim.textContent.trim() === 'Bővítés';
+    }).querySelector('p');
+    const sorDb = new Set(adatok.filter(t => !t.ideiglenes).map(t => t.sor)).size;
+    const oszlopDb = new Set(adatok.filter(t => !t.ideiglenes).map(t => t.oszlop)).size;
+    const szintDb = new Set(adatok.filter(t => !t.ideiglenes).map(t => t.szint)).size;
+    if (meret) meret.textContent = 'Most ' + sorDb + ' sor · ' + oszlopDb + ' oszlop · ' + szintDb + ' szint.';
+    rajzol();
+    billentyu(panel);
+  }
+
+  panel.addEventListener('change', (e) => {
+    if (e.target.name !== 'src') return;
+    const cim = e.target.parentElement.querySelector('span').textContent;
+    const db = e.target.parentElement.querySelector('small').textContent;
+    panel.querySelector('.kijeloles').textContent = cim + ' · ' + db;
+  });
+
+  select.addEventListener('change', rajzol);
+  gombSzoveg('Átpakolás').addEventListener('click', async () => {
+    const be = panel.querySelector('input[name="src"]:checked');
+    const cel = panel.querySelector('select');
+    if (!be) {
+      alert('Polc kitöltése kötelező');
+      return;
+    }
+    if (!kotelezo(cel)) return;
+    if (!mennyisegKotelezo(panel.querySelector('.mennyiseg'))) return;
+    const { ok, json } = await jsonKuld('/api/atpakolas', 'POST', {
+      honnan: Number(be.value),
+      hova: Number(panel.querySelector('select').value),
+      mennyiseg: Number(panel.querySelector('.mennyiseg').textContent)
+    });
+    if (!ok) return alert(json.error || 'Sikertelen átpakolás');
+    betolt();
+  });
+  const bovites = [...document.querySelectorAll('section.kartya')].find(s => {
+    const cim = s.querySelector('h2');
+    return cim && cim.textContent.trim() === 'Bővítés';
+  });
+  bovites.querySelectorAll('button').forEach(gomb => {
+    gomb.addEventListener('click', async () => {
+      const szoveg = gomb.textContent.trim().toLowerCase();
+      const irany = szoveg.includes('sor') ? 'sor' : (szoveg.includes('oszlop') ? 'oszlop' : 'szint');
+      const { ok, json } = await jsonKuld('/api/tarhelyek/bovites', 'POST', { irany });
+      if (!ok) return alert(json.error || 'Sikertelen bővítés');
+      betolt();
+    });
+  });
+  betolt();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  kapcsolat();
+  initTarhely();
+});
+</script>
+</body>
+</html>
