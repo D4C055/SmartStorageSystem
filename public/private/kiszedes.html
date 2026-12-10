@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <script src="/tema.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Kiszedés</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/colors.css">
+  <link rel="stylesheet" href="/css/app.css">
+
+  <link rel="manifest" href="/manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#tartalom">Ugrás a tartalomra</a>
+  <header class="fejlec">
+    <span class="allapot allapot-jel allapot-ok"><i class="bi bi-wifi" aria-hidden="true"></i> Online</span>
+    <h1 class="oldal-cim">Kiszedés</h1>
+    <a class="btn btn-warning nagy-gomb fejlec-menu" href="/private/menu.html"><i class="bi bi-grid-fill" aria-hidden="true"></i> Menü</a>
+  </header>
+  <main id="tartalom" class="container fo">
+    <div class="oszlop">
+      <div>
+        <p class="csoport">Kiadott munka · webshop · WS-8831</p>
+        <label class="form-label" for="pickscan">Olvasó</label>
+        <input class="form-control mb-3" id="pickscan" placeholder="Cikk kódja" inputmode="text">
+        <div class="ut">
+          <article class="tetel is-done">
+            <span class="lepes-szam">1</span>
+            <div><div class="hely">A-01-1</div><div>Csavar M8 · 4 db</div><div class="cikk-kod">SKU:CS-M8-48</div></div>
+            <span class="olvasas"><i class="bi bi-check-lg" aria-hidden="true"></i> Beolvasva</span>
+          </article>
+          <article class="tetel is-now">
+            <span class="lepes-szam">2</span>
+            <div><div class="hely">B-01-1</div><div>Télikabát M · 1 db</div><div class="cikk-kod">SKU:TK-M-15</div></div>
+            <span class="olvasas">Következő</span>
+          </article>
+          <article class="tetel">
+            <span class="lepes-szam">3</span>
+            <div><div class="hely">B-01-2</div><div>Láthatósági mellény · 2 db</div><div class="cikk-kod">SKU:LM-30</div></div>
+            <span class="olvasas">Utána</span>
+          </article>
+        </div>
+        <button type="button" class="btn btn-warning nagy-gomb w-100"><i class="bi bi-bag-check" aria-hidden="true"></i> Kiszedés lezárása</button>
+      </div>
+      <aside class="kartya">
+        <h2>Útvonal</h2>
+        <dl class="adat">
+          <div><dt>Rendelés</dt><dd>WS-8831</dd></div>
+          <div><dt>Forrás</dt><dd>Webshop</dd></div>
+          <div><dt>Sorrend</dt><dd>A-01-1 → B-01-1 → B-01-2</dd></div>
+          <div><dt>Állapot</dt><dd>1 kész · 2 hátra</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </main>
+  <script src="/script.js"></script>
+<script>
+async function initKiszedes() {
+  await belepett();
+  const cim = document.querySelector('.csoport');
+  const ut = document.querySelector('.ut');
+  const aside = document.querySelector('aside');
+  let munka = null;
+
+  function allapotSzoveg(allapot) {
+    if (allapot === 'beolvasva') return 'Beolvasva';
+    if (allapot === 'kovetkezo') return 'Következő';
+    return 'Utána';
+  }
+
+  function rajzol() {
+    if (!munka) {
+      cim.textContent = 'Nincs kiadott rendelés';
+      ut.innerHTML = '<p class="mb-3">A webshopból érkező nyitott rendelés itt jelenik meg.</p>';
+      aside.querySelector('dd').textContent = '–';
+      return;
+    }
+    const r = munka.rendeles;
+    cim.textContent = 'Kiadott munka · ' + (r.forras === 'bolt' ? 'bolt' : 'webshop') + ' · ' + r.azonosito;
+    ut.innerHTML = '';
+    munka.tetelek.forEach((t, i) => {
+      const cikk = document.createElement('article');
+      cikk.className = 'tetel' + (t.allapot === 'beolvasva' ? ' is-done' : '') + (t.allapot === 'kovetkezo' ? ' is-now' : '');
+      cikk.innerHTML = '<span class="lepes-szam">' + (i + 1) + '</span><div><div class="hely">'
+        + esc(t.polc) + '</div><div>' + esc(t.nev) + ' · ' + t.mennyiseg + ' db</div><div class="cikk-kod">'
+        + esc(t.kod) + '</div></div><span class="olvasas">' + allapotSzoveg(t.allapot) + '</span>';
+      ut.appendChild(cikk);
+    });
+    const kesz = munka.tetelek.filter(t => t.allapot === 'beolvasva').length;
+    const dds = aside.querySelectorAll('dd');
+    dds[0].textContent = r.azonosito;
+    dds[1].textContent = r.forras === 'bolt' ? 'Bolt' : 'Webshop';
+    dds[2].textContent = munka.tetelek.map(t => t.polc).join(' → ');
+    dds[3].textContent = kesz + ' kész · ' + (munka.tetelek.length - kesz) + ' hátra';
+  }
+
+  async function betolt() {
+    const valasz = await apiCall('/api/kiszedes');
+    if (!valasz.ok) return alert(valasz.json.error || 'A kiszedés nem tölthető');
+    munka = valasz.json.data;
+    rajzol();
+  }
+
+  document.getElementById('pickscan').addEventListener('change', async () => {
+    if (!munka) return;
+    if (!kotelezo(document.getElementById('pickscan'))) return;
+    const { ok, json } = await jsonKuld('/api/kiszedes/beolvas', 'POST', {
+      rendeles_id: munka.rendeles.id,
+      kod: document.getElementById('pickscan').value
+    });
+    document.getElementById('pickscan').value = '';
+    if (!ok) return alert(json.error || 'Sikertelen beolvasás');
+    betolt();
+  });
+  gombSzoveg('Kiszedés lezárása').addEventListener('click', async () => {
+    if (!munka) return alert('Nincs kiadott rendelés');
+    const { ok, json } = await jsonKuld('/api/kiszedes/lezar', 'POST', { rendeles_id: munka.rendeles.id });
+    if (!ok) return alert(json.error || 'Sikertelen lezárás');
+    alert(json.message);
+    betolt();
+  });
+  betolt();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  kapcsolat();
+  initKiszedes();
+});
+</script>
+</body>
+</html>

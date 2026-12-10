@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <script src="/tema.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Címkézés</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/colors.css">
+  <link rel="stylesheet" href="/css/app.css">
+
+  <link rel="manifest" href="/manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#tartalom">Ugrás a tartalomra</a>
+  <header class="fejlec">
+    <span class="allapot allapot-jel allapot-ok"><i class="bi bi-wifi" aria-hidden="true"></i> Online</span>
+    <h1 class="oldal-cim">Címkézés</h1>
+    <a class="btn btn-warning nagy-gomb fejlec-menu" href="/private/menu.html"><i class="bi bi-grid-fill" aria-hidden="true"></i> Menü</a>
+  </header>
+  <main id="tartalom" class="container fo">
+    <div class="oszlop">
+    <div>
+
+    <div class="kapcsolo mb-3">
+      <div class="kapcsolo-ful" role="radiogroup" aria-label="Kód típusa">
+        <label class="ful"><input type="radio" name="code" checked><span>Polc</span></label>
+        <label class="ful"><input type="radio" name="code"><span>Cikk</span></label>
+        <label class="ful"><input type="radio" name="code"><span>Dolgozó</span></label>
+      </div>
+      <div class="lapok">
+        <section class="lap"><div class="kartya"><h2>A-03-2</h2><p class="kod-doboz">LOC:A-03-2</p></div></section>
+        <section class="lap"><div class="kartya"><h2>Munkakesztyű L</h2><p class="kod-doboz">SKU:MK-L-204</p></div></section>
+        <section class="lap"><div class="kartya"><h2>Kovács Anna</h2><p class="kod-doboz">USR:anna.kovacs</p></div></section>
+      </div>
+    </div>
+
+    <section class="kartya mb-3">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-4 text-center">
+         <div class="qr-keret">
+    <img class="qr" id="qr-kod" src="" alt="QR kód" width="220" height="220">
+        </div>
+        </div>
+        <div class="col-md-8">
+          <div class="text-center mb-3">
+  <img id="vonalkod-kep" src="" alt="Vonalkód" style="max-width: 100%; height: auto;">
+</div>
+          <div class="d-grid gap-2 d-md-flex">
+            <button type="button" class="btn btn-warning nagy-gomb flex-md-fill"><i class="bi bi-printer" aria-hidden="true"></i> Nyomtatás</button>
+            <button type="button" class="btn btn-outline-primary nagy-gomb flex-md-fill"><i class="bi bi-qr-code" aria-hidden="true"></i> Generálás</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+  <script src="/script.js"></script>
+<script>
+let cimkeAdat = null;
+let cimkeIndex = 0;
+
+async function initCimke() {
+  await belepett();
+  const panelek = document.querySelectorAll('.kapcsolo .lap');
+  const qrImg = document.getElementById('qr-kod');
+  const vonalkodImg = document.getElementById('vonalkod-kep');
+
+  function tolt(i) {
+    if (!cimkeAdat) return;
+    const polc = cimkeAdat.polcok[i % Math.max(cimkeAdat.polcok.length, 1)];
+    const cikk = cimkeAdat.cikkek[i % Math.max(cimkeAdat.cikkek.length, 1)];
+    const dolgozo = cimkeAdat.dolgozok[i % Math.max(cimkeAdat.dolgozok.length, 1)];
+
+    let aktualisKod = '';
+
+    if (polc) {
+      panelek[0].querySelector('h2').textContent = polc.kod;
+      panelek[0].querySelector('p').textContent = 'LOC:' + polc.kod;
+      aktualisKod = 'LOC:' + polc.kod;
+    } else {
+      panelek[0].querySelector('h2').textContent = 'Nincs polc';
+      panelek[0].querySelector('p').textContent = '–';
+    }
+    if (cikk) {
+      panelek[1].querySelector('h2').textContent = cikk.nev;
+      panelek[1].querySelector('p').textContent = cikk.kod;
+      if (!aktualisKod) aktualisKod = cikk.kod;
+    } else {
+      panelek[1].querySelector('h2').textContent = 'Nincs cikk';
+      panelek[1].querySelector('p').textContent = '–';
+    }
+    if (dolgozo) {
+      panelek[2].querySelector('h2').textContent = dolgozo.nev;
+      panelek[2].querySelector('p').textContent = dolgozo.kod;
+      if (!aktualisKod) aktualisKod = dolgozo.kod;
+    }
+
+    if (aktualisKod && qrImg) {
+      qrImg.src = '/api/qr?kod=' + encodeURIComponent(aktualisKod);
+    }
+    if (aktualisKod && vonalkodImg) {
+      vonalkodImg.src = '/api/vonalkod?kod=' + encodeURIComponent(aktualisKod);
+    }
+  }
+
+  const valasz = await apiCall('/api/cimke');
+  if (valasz.ok) {
+    cimkeAdat = valasz.json.data;
+    tolt(0);
+  }
+  gombSzoveg('Generálás').addEventListener('click', () => {
+    cimkeIndex += 1;
+    tolt(cimkeIndex);
+  });
+  gombSzoveg('Nyomtatás').addEventListener('click', () => window.print());
+}
+
+document.addEventListener('DOMContentLoaded', initCimke);
+</script>
+</body>
+</html>

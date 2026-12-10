@@ -1,0 +1,15 @@
+# Node.js
+node_modules/
+logs/
+.env
+
+# Visual Studio / .NET build files
+.vs/
+**/.vs/
+**/bin/
+**/obj/
+*.user
+
+# OS files
+.DS_Store
+Thumbs.db

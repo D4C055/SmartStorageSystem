@@ -1,0 +1,130 @@
+:root,
+[data-tema="1"] {
+  color-scheme: light;
+  --elsodleges: #1E3A8A;
+  --elsodleges-rgb: 30, 58, 138;
+  --masodlagos: #475569;
+  --masodlagos-rgb: 71, 85, 105;
+  --elsodleges-szoveg: #ffffff;
+  --fejlec: #1E3A8A;
+  --fejlec-szoveg: #ffffff;
+  --hatter: #F1F5F9;
+  --szoveg: #0F172A;
+  --kartya-hatter: #ffffff;
+  --vonal: #CBD5E1;
+  --halk: #64748B;
+  --halvany: #E2E8F0;
+  --figyelmeztetes: #F59E0B;
+  --figyelmeztetes-rgb: 245, 158, 11;
+  --figyelmeztetes-szoveg: #0F172A;
+  --siker: #059669;
+  --siker-rgb: 5, 150, 105;
+  --hiba: #DC2626;
+  --hiba-rgb: 220, 38, 38;
+  --info: #0284C7;
+  --info-rgb: 2, 132, 199;
+  --arany: #C8922A;
+  --ezust: #8B95A1;
+  --bronz: #A8632A;
+}
+
+[data-tema="2"] {
+  color-scheme: light;
+  --elsodleges: #1F2937;
+  --elsodleges-rgb: 31, 41, 55;
+  --masodlagos: #4B5563;
+  --masodlagos-rgb: 75, 85, 99;
+  --elsodleges-szoveg: #ffffff;
+  --fejlec: #111827;
+  --fejlec-szoveg: #ffffff;
+  --hatter: #F3F4F6;
+  --szoveg: #111827;
+  --kartya-hatter: #ffffff;
+  --vonal: #D1D5DB;
+  --halk: #6B7280;
+  --halvany: #E5E7EB;
+}
+
+[data-tema="3"] {
+  color-scheme: light;
+  --elsodleges: #14532D;
+  --elsodleges-rgb: 20, 83, 45;
+  --masodlagos: #3F6212;
+  --masodlagos-rgb: 63, 98, 18;
+  --elsodleges-szoveg: #ffffff;
+  --fejlec: #14532D;
+  --fejlec-szoveg: #ffffff;
+  --hatter: #F3F6F3;
+  --szoveg: #14221A;
+  --kartya-hatter: #ffffff;
+  --vonal: #D5E0D6;
+  --halk: #4B6354;
+  --halvany: #E4EDE6;
+}
+
+[data-tema="4"] {
+  color-scheme: light;
+  --elsodleges: #0F3D4C;
+  --elsodleges-rgb: 15, 61, 76;
+  --masodlagos: #3F5E6B;
+  --masodlagos-rgb: 63, 94, 107;
+  --elsodleges-szoveg: #ffffff;
+  --fejlec: #0F3D4C;
+  --fejlec-szoveg: #ffffff;
+  --hatter: #F2F6F7;
+  --szoveg: #102027;
+  --kartya-hatter: #ffffff;
+  --vonal: #D0DEE3;
+  --halk: #4E6670;
+  --halvany: #E3ECEF;
+}
+
+[data-tema="5"] {
+  color-scheme: dark;
+  --elsodleges: #60A5FA;
+  --elsodleges-rgb: 96, 165, 250;
+  --masodlagos: #94A3B8;
+  --masodlagos-rgb: 148, 163, 184;
+  --elsodleges-szoveg: #0F172A;
+  --fejlec: #020617;
+  --fejlec-szoveg: #F8FAFC;
+  --hatter: #0F172A;
+  --szoveg: #F8FAFC;
+  --kartya-hatter: #1E293B;
+  --vonal: #334155;
+  --halk: #94A3B8;
+  --halvany: #334155;
+}
+
+:root,
+[data-bs-theme],
+[data-tema] {
+  --bs-primary: var(--elsodleges);
+  --bs-primary-rgb: var(--elsodleges-rgb);
+  --bs-secondary: var(--masodlagos);
+  --bs-secondary-rgb: var(--masodlagos-rgb);
+  --bs-success: var(--siker);
+  --bs-success-rgb: var(--siker-rgb);
+  --bs-info: var(--info);
+  --bs-info-rgb: var(--info-rgb);
+  --bs-warning: var(--figyelmeztetes);
+  --bs-warning-rgb: var(--figyelmeztetes-rgb);
+  --bs-danger: var(--hiba);
+  --bs-danger-rgb: var(--hiba-rgb);
+  --bs-body-bg: var(--hatter);
+  --bs-body-color: var(--szoveg);
+  --bs-emphasis-color: var(--szoveg);
+  --bs-heading-color: var(--szoveg);
+  --bs-link-color: var(--elsodleges);
+  --bs-link-hover-color: var(--elsodleges);
+  --bs-border-color: var(--vonal);
+  --bs-card-bg: var(--kartya-hatter);
+  --bs-card-color: var(--szoveg);
+  --bs-card-cap-bg: var(--halvany);
+  --bs-card-border-color: var(--vonal);
+  --bs-secondary-color: var(--halk);
+  --bs-secondary-bg: var(--halvany);
+  --bs-tertiary-color: var(--halk);
+  --bs-tertiary-bg: var(--kartya-hatter);
+  --bs-tertiary-border-color: var(--vonal);
+}

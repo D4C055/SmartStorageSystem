@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <script src="/tema.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Bevételezés</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/colors.css">
+  <link rel="stylesheet" href="/css/app.css">
+
+  <link rel="manifest" href="/manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#tartalom">Ugrás a tartalomra</a>
+  <header class="fejlec">
+    <span class="allapot allapot-jel allapot-ok"><i class="bi bi-wifi" aria-hidden="true"></i> Online</span>
+    <h1 class="oldal-cim">Bevételezés</h1>
+    <a class="btn btn-warning nagy-gomb fejlec-menu" href="/private/menu.html"><i class="bi bi-grid-fill" aria-hidden="true"></i> Menü</a>
+  </header>
+  <main id="tartalom" class="container fo">
+    <div class="oszlop">
+      <section class="kartya">
+        <h2 class="lepes"><span>1</span> Áru</h2>
+        <label class="form-label" for="scanin">Cikk kódja</label>
+        <input class="form-control mb-3" id="scanin" value="SKU:MK-L-204" inputmode="text">
+        <p class="mb-1"><strong>Munkakesztyű L</strong></p>
+        <p>MK-L-204 · a polcon most 6 db</p>
+        <div class="lepteto mb-4">
+          <button type="button" class="btn btn-outline-secondary nagy-gomb" aria-label="Kevesebb">−</button>
+          <div class="mennyiseg" aria-label="Bevételezendő mennyiség">12</div>
+          <button type="button" class="btn btn-outline-secondary nagy-gomb" aria-label="Több">+</button>
+        </div>
+        <h2 class="lepes"><span>2</span> Polc</h2>
+        <label class="form-label" for="scanloc">Polc kódja</label>
+        <input class="form-control mb-3" id="scanloc" value="LOC:A-02-1" inputmode="text">
+        <p class="osszegzes"><span>A-02-1</span><span>12 db</span></p>
+        <button type="button" class="btn btn-warning nagy-gomb w-100"><i class="bi bi-box-arrow-in-down" aria-hidden="true"></i> Betárolás</button>
+      </section>
+      <section class="kartya">
+        <h2>Előző tétel</h2>
+        <p class="mb-0">08:14 · 20 db csomagolópapír · B-03-1</p>
+      </section>
+    </div>
+  </main>
+  <script src="/script.js"></script>
+<script>
+async function cikkFrissit() {
+  const kod = document.getElementById('scanin').value.trim();
+  const nev = document.querySelector('.kartya p strong');
+  const sor = nev ? nev.parentElement.nextElementSibling : null;
+  if (!kod) return;
+  try {
+    const { ok, json } = await apiCall('/api/cikkek/keres?kod=' + encodeURIComponent(kod));
+    if (!ok) {
+      if (nev) nev.textContent = 'Nincs ilyen cikk';
+      if (sor) sor.textContent = '';
+      return;
+    }
+    if (nev) nev.textContent = json.data.nev;
+    if (sor) sor.textContent = json.data.cikkszam + ' · a készleten most ' + json.data.keszlet + ' db';
+  } catch (e) {
+    if (nev) nev.textContent = 'Offline mód';
+    if (sor) sor.textContent = 'A cikk adatai nem érhetők el offline.';
+  }
+}
+
+async function initBevetel() {
+  await belepett();
+  billentyu();
+  const cikkMezo = document.getElementById('scanin');
+  cikkMezo.addEventListener('change', cikkFrissit);
+const gomb = gombSzoveg('Betárolás');
+gomb.addEventListener('click', async () => {
+  const polc = document.getElementById('scanloc');
+  const mennyiseg = document.querySelector('.mennyiseg');
+  if (!kotelezo(cikkMezo)) return;
+  if (!kotelezo(polc)) return;
+  if (!mennyisegKotelezo(mennyiseg)) return;
+
+  try {
+    const { ok, json } = await offlineKuld('/api/bevetel', 'POST', {
+      cikk: cikkMezo.value,
+      polc: document.getElementById('scanloc').value,
+      mennyiseg: Number(document.querySelector('.mennyiseg').textContent)
+    });
+
+    if (!ok) {
+      if (json.error && json.error.includes('Offline')) {
+        alert('Offline mód: a művelet elmentve. Később szinkronizálódik.');
+        return;
+      }
+      return alert(json.error || 'Sikertelen betárolás');
+    }
+
+    const elozo = document.querySelectorAll('.kartya')[1].querySelector('p');
+    elozo.textContent = idoRovid(new Date().toISOString()) + ' · ' + json.data.mennyiseg + ' db ' + json.data.nev + ' · ' + json.data.polc;
+    cikkFrissit();
+  } catch (e) {
+    alert('Váratlan hiba: ' + e.message);
+  }
+});
+  const elozo = await apiCall('/api/bevetel/elozo');
+  if (elozo.ok && elozo.json.data) {
+    const p = document.querySelectorAll('.kartya')[1].querySelector('p');
+    p.textContent = idoRovid(elozo.json.data.ido) + ' · ' + elozo.json.data.reszlet;
+  }
+  cikkFrissit();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  kapcsolat();
+  initBevetel();
+});
+</script>
+</body>
+</html>

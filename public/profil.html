@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Belépés</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/colors.css">
+  <link rel="stylesheet" href="/css/app.css">
+
+  <link rel="manifest" href="/manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+
+</head>
+<body>
+  <header class="fejlec fejlec-kapu">
+    <strong class="ceg-nev">Északi Raktár Kft.</strong>
+    <button type="button" class="btn btn-outline-light kijelent" id="ceg-ki-nyit">Cég leválasztása</button>
+  </header>
+  <main class="kapu">
+    <div class="kapu-kartya">
+      <h1 class="mb-3">Felhasználói belépés</h1>
+      <label class="form-label" for="profil">Felhasználói fiók</label>
+      <select class="form-select mb-3" id="profil">
+        <option selected>Kis Anna - főfiók</option>
+        <option>Kovács Anna - raktáros</option>
+        <option>Nagy Péter - kiszedő</option>
+      </select>
+      <div class="mb-3">
+        <label class="form-label" for="jelszo">Jelszó</label>
+        <input class="form-control" id="jelszo" type="password" autocomplete="current-password" value="jelszo">
+      </div>
+      <div class="d-grid gap-2">
+        <a class="btn btn-warning nagy-gomb" href="/private/menu.html"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Belépés</a>
+        <a class="btn btn-outline-primary nagy-gomb" href="/kod.html"><i class="bi bi-qr-code-scan" aria-hidden="true"></i> Belépés kóddal</a>
+      </div>
+      <div id="ceg-ki" class="mt-3" hidden>
+        <label class="form-label" for="fofiok">Főfiók jelszava</label>
+        <input class="form-control mb-3" id="fofiok" type="password" autocomplete="off">
+        <button type="button" class="btn btn-outline-danger nagy-gomb w-100" id="ceg-ki-gomb">Cég kijelentkeztetése</button>
+      </div>
+    </div>
+  </main>
+  <script src="/script.js"></script>
+<script>
+async function initProfil() {
+  const { ok, json } = await apiCall('/api/auth/me');
+  if (ok && json.data.ceg) {
+    const ceg = document.querySelector('.ceg-nev');
+    if (ceg) ceg.textContent = json.data.ceg.nev;
+  }
+  const select = document.getElementById('profil');
+  const lista = await apiCall('/api/profilok');
+  if (lista.ok && select) {
+    select.innerHTML = '';
+    lista.json.data.forEach(sor => {
+      const op = document.createElement('option');
+      op.value = sor.id;
+      op.textContent = sor.nev + ' · ' + (SZEREP[sor.szerep] || sor.szerep);
+      select.appendChild(op);
+    });
+  }
+  const belepes = gombSzoveg('Belépés');
+  if (belepes) {
+    belepes.addEventListener('click', async (e) => {
+      e.preventDefault();
+      if (!kotelezo(select)) return;
+      if (!kotelezo(document.getElementById('jelszo'))) return;
+      const valasz = await jsonKuld('/api/belepes', 'POST', {
+        felhasznalo_id: select.value,
+        jelszo: document.getElementById('jelszo').value
+      });
+      if (!valasz.ok) return alert(valasz.json.error || 'Sikertelen belépés');
+      location.href = valasz.json.redirect;
+    });
+  }
+  cegKijelentkeztetes();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  kapcsolat();
+  initProfil();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <script src="/tema.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Műveleti napló</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/colors.css">
+  <link rel="stylesheet" href="/css/app.css">
+
+  <link rel="manifest" href="/manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#tartalom">Ugrás a tartalomra</a>
+  <header class="fejlec">
+    <span class="allapot allapot-jel allapot-ok"><i class="bi bi-wifi" aria-hidden="true"></i> Online</span>
+    <h1 class="oldal-cim">Műveleti napló</h1>
+    <a class="btn btn-warning nagy-gomb fejlec-menu" href="/private/menu.html"><i class="bi bi-grid-fill" aria-hidden="true"></i> Menü</a>
+  </header>
+  <main id="tartalom" class="container fo">
+    <div class="oszlop">
+    <div class="valasz kartya">
+      <label class="form-label" for="ki">Profil</label>
+      <select class="form-select" id="ki">
+        <option selected>Mindenki</option>
+        <option>Kovács Anna</option>
+        <option>Nagy Péter</option>
+        <option>Kis Anna</option>
+      </select>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="from">Ettől</label>
+          <input class="form-control" id="from" type="datetime-local" value="2026-11-18T08:00">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="to">Eddig</label>
+          <input class="form-control" id="to" type="datetime-local" value="2026-11-18T18:42">
+        </div>
+      </div>
+      <div class="lapok">
+        <section class="lap">
+          <div class="naplo">
+            <table class="table tabla mb-0">
+              <colgroup><col class="ido"><col><col><col><col class="gomb"></colgroup>
+              <thead><tr><th>Idő</th><th>Profil</th><th>Művelet</th><th>Részlet</th><th class="naplo-gomb"><span class="visually-hidden">Visszaállítás</span></th></tr></thead>
+              <tbody>
+                <tr><td>18:22</td><td>Kovács Anna</td><td>Bevételezés</td><td>+12 munkakesztyű · A-02-1</td><td class="naplo-gomb"><button type="button" class="btn btn-outline-secondary sor-gomb" aria-label="18:22 bevételezés visszaállítása"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button></td></tr>
+                <tr class="table-danger"><td>18:05</td><td>Nagy Péter</td><td>Hibás mennyiség</td><td>Télikabát M, 120 db helyett 1 db</td><td class="naplo-gomb"><button type="button" class="btn btn-outline-secondary sor-gomb" aria-label="18:05 hibás mennyiség visszaállítása"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button></td></tr>
+                <tr><td>17:41</td><td>Kis Anna</td><td>Új cikk</td><td>Sisak · kezdő 22 db · A-02-2</td><td class="naplo-gomb"><button type="button" class="btn btn-outline-secondary sor-gomb" aria-label="17:41 új cikk visszaállítása"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button></td></tr>
+                <tr><td>16:12</td><td>Kovács Anna</td><td>Kiszedés</td><td>WS-8790 lezárva</td><td class="naplo-gomb"><button type="button" class="btn btn-outline-secondary sor-gomb" aria-label="16:12 kiszedés visszaállítása"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button></td></tr>
+                <tr><td>15:30</td><td>Nagy Péter</td><td>Kiszedés</td><td>WS-8780 lezárva</td><td class="naplo-gomb"><button type="button" class="btn btn-outline-secondary sor-gomb" aria-label="15:30 kiszedés visszaállítása"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button></td></tr>
+                <tr><td>14:18</td><td>Kovács Anna</td><td>Leltár</td><td>B-02-1 igazítva</td><td class="naplo-gomb"><button type="button" class="btn btn-outline-secondary sor-gomb" aria-label="14:18 leltár visszaállítása"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="lap">
+          <div class="naplo">
+            <table class="table tabla mb-0">
+              <colgroup><col class="ido"><col><col><col class="gomb"></colgroup>
+              <thead><tr><th>Idő</th><th>Művelet</th><th>Részlet</th><th class="naplo-gomb"><span class="visually-hidden">Visszaállítás</span></th></tr></thead>
+              <tbody>
+                <tr><td>18:22</td><td>Bevételezés</td><td>+12 munkakesztyű · A-02-1</td><td class="naplo-gomb"><button type="button" class="btn btn-outline-secondary sor-gomb" aria-label="18:22 bevételezés visszaállítása"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button></td></tr>
+                <tr><td>16:12</td><td>Kiszedés</td><td>WS-8790 lezárva</td><td class="naplo-gomb"><button type="button" class="btn btn-outline-secondary sor-gomb" aria-label="16:12 kiszedés visszaállítása"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="lap">
+          <div class="naplo">
+            <table class="table tabla mb-0">
+              <colgroup><col class="ido"><col><col><col class="gomb"></colgroup>
+              <thead><tr><th>Idő</th><th>Művelet</th><th>Részlet</th><th class="naplo-gomb"><span class="visually-hidden">Visszaállítás</span></th></tr></thead>
+              <tbody>
+                <tr class="table-danger"><td>18:05</td><td>Hibás mennyiség</td><td>Télikabát M, 120 db helyett 1 db</td><td class="naplo-gomb"><button type="button" class="btn btn-outline-secondary sor-gomb" aria-label="18:05 hibás mennyiség visszaállítása"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="lap">
+          <div class="naplo">
+            <table class="table tabla mb-0">
+              <colgroup><col class="ido"><col><col><col class="gomb"></colgroup>
+              <thead><tr><th>Idő</th><th>Művelet</th><th>Részlet</th><th class="naplo-gomb"><span class="visually-hidden">Visszaállítás</span></th></tr></thead>
+              <tbody>
+                <tr><td>17:41</td><td>Új cikk</td><td>Sisak · kezdő 22 db · A-02-2</td><td class="naplo-gomb"><button type="button" class="btn btn-outline-secondary sor-gomb" aria-label="17:41 új cikk visszaállítása"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section class="kartya">
+      <h2>Visszaállítás</h2>
+      <p class="mb-3">A fent kijelölt időszak műveletei visszaíródnak.</p>
+      <button type="button" class="btn btn-warning nagy-gomb w-100"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Visszaállítás</button>
+    </section>
+    </div>
+  </main>
+  <script src="/script.js"></script>
+<script>
+async function initNaplo() {
+  await belepett();
+  const valasz = document.querySelector('.valasz');
+  egyPanel(valasz);
+  const tabla = document.querySelector('.naplo tbody');
+  const select = document.getElementById('ki');
+  document.getElementById('from').value = maTol();
+  document.getElementById('to').value = maIg();
+
+  async function betolt() {
+    const q = new URLSearchParams();
+    if (select.value) q.set('felhasznalo_id', select.value);
+    const ettol = document.getElementById('from').value;
+    const eddig = document.getElementById('to').value;
+    if (ettol) q.set('ettol', ettol);
+    if (eddig) q.set('eddig', eddig.length === 16 ? eddig + ':59' : eddig);
+    const valaszApi = await apiCall('/api/naplo?' + q.toString());
+    if (!valaszApi.ok) return alert(valaszApi.json.error || 'A napló nem tölthető');
+    const regi = select.value;
+    select.innerHTML = '<option value="">Mindenki</option>';
+    valaszApi.json.profilok.forEach(p => {
+      const op = document.createElement('option');
+      op.value = p.id;
+      op.textContent = p.nev;
+      select.appendChild(op);
+    });
+    if ([...select.options].some(o => o.value === regi)) select.value = regi;
+    tabla.innerHTML = '';
+    if (!valaszApi.json.data.length) {
+      tabla.innerHTML = '<tr><td colspan="5">Nincs művelet ebben az időszakban.</td></tr>';
+      return;
+    }
+    valaszApi.json.data.forEach(sor => {
+      const tr = document.createElement('tr');
+      if (sor.visszaallitva) tr.className = 'table-danger';
+      tr.innerHTML = '<td>' + idoRovid(sor.ido) + '</td><td>' + esc(sor.nev || '–') + '</td><td>'
+        + esc(TIPUS[sor.tipus] || sor.tipus) + '</td><td>' + esc(sor.reszlet) + '</td>'
+        + '<td class="naplo-gomb"><button type="button" class="btn btn-outline-secondary sor-gomb" data-id="'
+        + sor.id + '"' + (sor.visszaallitva ? ' disabled' : '') + ' aria-label="Művelet visszaállítása">'
+        + '<i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button></td>';
+      tabla.appendChild(tr);
+    });
+  }
+
+  select.addEventListener('change', betolt);
+  document.getElementById('from').addEventListener('change', betolt);
+  document.getElementById('to').addEventListener('change', betolt);
+  tabla.addEventListener('click', async (e) => {
+    const gomb = e.target.closest('button[data-id]');
+    if (!gomb) return;
+    const { ok, json } = await apiCall('/api/naplo/' + gomb.dataset.id + '/vissza', { method: 'POST' });
+    if (!ok) return alert(json.error || 'Sikertelen visszaállítás');
+    betolt();
+  });
+  gombSzoveg('Visszaállítás').addEventListener('click', async () => {
+    if (!kotelezo(document.getElementById('from'))) return;
+    if (!kotelezo(document.getElementById('to'))) return;
+    const { ok, json } = await jsonKuld('/api/naplo/vissza', 'POST', {
+      felhasznalo_id: select.value || null,
+      ettol: document.getElementById('from').value,
+      eddig: document.getElementById('to').value
+    });
+    if (!ok) return alert(json.error || 'Sikertelen visszaállítás');
+    alert(json.message);
+    betolt();
+  });
+  betolt();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  kapcsolat();
+  initNaplo();
+});
+</script>
+</body>
+</html>

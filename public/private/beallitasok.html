@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <script src="/tema.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Beállítások</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/colors.css">
+  <link rel="stylesheet" href="/css/app.css">
+
+  <link rel="manifest" href="/manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#tartalom">Ugrás a tartalomra</a>
+  <header class="fejlec">
+    <span class="allapot allapot-jel allapot-ok"><i class="bi bi-wifi" aria-hidden="true"></i> Online</span>
+    <h1 class="oldal-cim">Beállítások</h1>
+    <a class="btn btn-warning nagy-gomb fejlec-menu" href="/private/menu.html"><i class="bi bi-grid-fill" aria-hidden="true"></i> Menü</a>
+  </header>
+  <main id="tartalom" class="container fo">
+    <div class="oszlop">
+    <div class="mellek">
+    <section class="kartya">
+      <h2>Fiók</h2>
+      <dl class="adat">
+        <div><dt>Név</dt><dd>Kis Anna</dd></div>
+        <div><dt>Felhasználónév</dt><dd>kulcs</dd></div>
+        <div><dt>Szerep</dt><dd>Főfiók</dd></div>
+        <div><dt>Cég</dt><dd>Északi Raktár Kft.</dd></div>
+        <div><dt>Cégazonosító</dt><dd>ESZAKI</dd></div>
+        <div><dt>Téma</dt><dd>Ipari kék</dd></div>
+      </dl>
+    </section>
+    <section class="kartya">
+      <h2>Cég</h2>
+      <dl class="adat">
+        <div><dt>Név</dt><dd>Északi Raktár Kft.</dd></div>
+        <div><dt>Cégazonosító</dt><dd>ESZAKI</dd></div>
+        <div><dt>Adószám</dt><dd>12345678-2-42</dd></div>
+        <div><dt>Székhely</dt><dd>9024 Győr, Ipari út 8.</dd></div>
+        <div><dt>Főfiók</dt><dd>Kis Anna · kulcs</dd></div>
+      </dl>
+      <p class="mb-0">A cég a rögzítés után nem törölhető.</p>
+    </section>
+    </div>
+    <section class="kartya">
+      <h2>Téma</h2>
+      <div class="temak">
+        <label class="tema">
+          <input type="radio" name="tema" value="1" checked>
+          <span class="tema-szin"><i style="background:#1E3A8A"></i><i style="background:#1E3A8A"></i><i style="background:#F59E0B"></i><i style="background:#F1F5F9"></i></span>
+          <span class="tema-nev">Ipari kék</span>
+        </label>
+        <label class="tema">
+          <input type="radio" name="tema" value="2">
+          <span class="tema-szin"><i style="background:#111827"></i><i style="background:#1F2937"></i><i style="background:#F59E0B"></i><i style="background:#F3F4F6"></i></span>
+          <span class="tema-nev">Grafit</span>
+        </label>
+        <label class="tema">
+          <input type="radio" name="tema" value="3">
+          <span class="tema-szin"><i style="background:#14532D"></i><i style="background:#14532D"></i><i style="background:#F59E0B"></i><i style="background:#F3F6F3"></i></span>
+          <span class="tema-nev">Raktári zöld</span>
+        </label>
+        <label class="tema">
+          <input type="radio" name="tema" value="4">
+          <span class="tema-szin"><i style="background:#0F3D4C"></i><i style="background:#0F3D4C"></i><i style="background:#F59E0B"></i><i style="background:#F2F6F7"></i></span>
+          <span class="tema-nev">Acél</span>
+        </label>
+        <label class="tema">
+          <input type="radio" name="tema" value="5">
+          <span class="tema-szin"><i style="background:#020617"></i><i style="background:#60A5FA"></i><i style="background:#F59E0B"></i><i style="background:#0F172A"></i></span>
+          <span class="tema-nev">Éjszakai</span>
+        </label>
+      </div>
+    </section>
+    <section class="kartya mb-3">
+      <h2>Készletfigyelés</h2>
+      <label class="jog mb-3"><input type="checkbox" checked><span>Figyelés bekapcsolva</span></label>
+      <p class="csoport">Előrejelzési ablak</p>
+      <div class="savok" role="radiogroup" aria-label="Előrejelzési ablak">
+        <label class="ful"><input type="radio" name="ablak"><span>7 nap</span></label>
+        <label class="ful"><input type="radio" name="ablak" checked><span>14 nap</span></label>
+        <label class="ful"><input type="radio" name="ablak"><span>30 nap</span></label>
+        <label class="ful"><input type="radio" name="ablak"><span>60 nap</span></label>
+      </div>
+    </section>
+    <section class="kartya">
+      <h2>Webshop</h2>
+      <label class="jog"><input type="checkbox" checked><span>A szabad készlet látható a webshopnak</span></label>
+    </section>
+    </div>
+  </main>
+  <script src="/script.js"></script>
+<script>
+function ddIr(szekcio, cim, ertek) {
+  szekcio.querySelectorAll('dt').forEach(dt => {
+    if (dt.textContent.trim() === cim) dt.nextElementSibling.textContent = ertek;
+  });
+}
+
+async function initBeallitasok() {
+  const adat = await belepett();
+  const valasz = await apiCall('/api/beallitasok');
+  if (!valasz.ok) return;
+  const ceg = valasz.json.data.ceg;
+  const user = valasz.json.data.user;
+  const kartyak = document.querySelectorAll('.kartya');
+  ddIr(kartyak[0], 'Név', user.nev);
+  ddIr(kartyak[0], 'Felhasználónév', user.felhasznalonev);
+  ddIr(kartyak[0], 'Szerep', SZEREP[user.szerep] || user.szerep);
+  ddIr(kartyak[0], 'Cég', ceg.nev);
+  ddIr(kartyak[0], 'Cégazonosító', ceg.azonosito);
+  ddIr(kartyak[0], 'Téma', TEMAK[user.tema] || '');
+  if (user.jog_adminisztracio) {
+    ddIr(kartyak[1], 'Név', ceg.nev);
+    ddIr(kartyak[1], 'Cégazonosító', ceg.azonosito);
+    ddIr(kartyak[1], 'Adószám', ceg.adoszam);
+    ddIr(kartyak[1], 'Székhely', ceg.szekhely);
+    const fo = valasz.json.data.fofiok;
+    if (fo) ddIr(kartyak[1], 'Főfiók', fo.nev + ' · ' + fo.felhasznalonev);
+  } else {
+    kartyak[1].hidden = true;
+  }
+  temaJelol('tema', user.tema);
+  const figyelo = kartyak[3].querySelector('input[type="checkbox"]');
+  const web = kartyak[4].querySelector('input[type="checkbox"]');
+  const ablakok = [...kartyak[3].querySelectorAll('input[name="ablak"]')];
+  const napok = [7, 14, 30, 60];
+  if (user.jog_keszletfigyeles) {
+    figyelo.checked = !!ceg.keszletfigyeles;
+    const index = napok.indexOf(ceg.elorejelzes_nap);
+    if (index >= 0) ablakok[index].checked = true;
+  } else {
+    kartyak[3].hidden = true;
+  }
+  if (user.jog_adminisztracio) {
+    web.checked = !!ceg.webshop_lathato;
+  } else {
+    kartyak[4].hidden = true;
+  }
+  document.querySelectorAll('input[name="tema"]').forEach(radio => {
+    radio.addEventListener('change', async () => {
+      const { ok, json } = await jsonKuld('/api/beallitasok', 'PUT', { tema: Number(radio.value) });
+      if (!ok) return alert(json.error || 'Sikertelen mentés');
+      ddIr(kartyak[0], 'Téma', TEMAK[Number(radio.value)] || '');
+    });
+  });
+  if (user.jog_keszletfigyeles) {
+    const mentes = async () => {
+      const nap = napok[ablakok.findIndex(x => x.checked)];
+      const { ok, json } = await jsonKuld('/api/beallitasok', 'PUT', {
+        keszletfigyeles: figyelo.checked ? 1 : 0,
+        elorejelzes_nap: nap
+      });
+      if (!ok) alert(json.error || 'Sikertelen mentés');
+    };
+    figyelo.addEventListener('change', mentes);
+    ablakok.forEach(x => x.addEventListener('change', mentes));
+  }
+  if (user.jog_adminisztracio) {
+    web.addEventListener('change', async () => {
+      const { ok, json } = await jsonKuld('/api/beallitasok', 'PUT', {
+        webshop_lathato: web.checked ? 1 : 0
+      });
+      if (!ok) alert(json.error || 'Sikertelen mentés');
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  kapcsolat();
+  initBeallitasok();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <script src="/tema.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Kimutatások</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/colors.css">
+  <link rel="stylesheet" href="/css/app.css">
+
+  <link rel="manifest" href="/manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#tartalom">Ugrás a tartalomra</a>
+  <header class="fejlec">
+    <span class="allapot allapot-jel allapot-ok"><i class="bi bi-wifi" aria-hidden="true"></i> Online</span>
+    <h1 class="oldal-cim">Kimutatások</h1>
+    <a class="btn btn-warning nagy-gomb fejlec-menu" href="/private/menu.html"><i class="bi bi-grid-fill" aria-hidden="true"></i> Menü</a>
+  </header>
+  <main id="tartalom" class="container fo">
+
+    <div class="kapcsolo">
+      <div class="kapcsolo-ful" role="radiogroup" aria-label="Statisztika nézete">
+        <label class="ful"><input type="radio" name="stat" checked><span>Készlet</span></label>
+        <label class="ful"><input type="radio" name="stat"><span>Dolgozók</span></label>
+      </div>
+      <div class="lapok">
+        <section class="lap">
+          <div class="savok mb-3" role="radiogroup" aria-label="Időszak">
+            <label class="ful"><input type="radio" name="range"><span>Hét</span></label>
+            <label class="ful"><input type="radio" name="range" checked><span>Hónap</span></label>
+            <label class="ful"><input type="radio" name="range"><span>Év</span></label>
+          </div>
+          <div class="mutatok mb-3">
+            <div class="mutato"><span>Cikkszám</span><b>186</b><span>jelenlegi készlet</span></div>
+            <div class="mutato"><span>Fogyás 30 nap</span><b>−12%</b><span>az előző hónaphoz</span></div>
+            <div class="mutato"><span>Átlagos rotáció</span><b>42 nap</b><span>készletforduló</span></div>
+            <a class="mutato" href="/private/figyelmezes.html"><span>Határ alatt</span><b class="text-danger">7</b><span>előrejelzés</span></a>
+          </div>
+          <div class="oszlop">
+          <section class="kartya mb-3">
+            <h2>Fogyás az elmúlt hónapban</h2>
+            <div class="sav" aria-label="Legtöbbet fogyott cikkek">
+              <div class="sav-sor"><span>Télikabát</span><div><i style="--v: 92%"></i></div><b>92</b></div>
+              <div class="sav-sor"><span>Kesztyű</span><div><i class="alt" style="--v: 74%"></i></div><b>74</b></div>
+              <div class="sav-sor"><span>Mellény</span><div><i style="--v: 51%"></i></div><b>51</b></div>
+              <div class="sav-sor"><span>Csavar M8</span><div><i style="--v: 33%"></i></div><b>33</b></div>
+              <div class="sav-sor"><span>Sisak</span><div><i style="--v: 18%"></i></div><b>18</b></div>
+            </div>
+          </section>
+          <section class="kartya">
+            <h2>Télikabát · tény és becslés</h2>
+            <p class="mb-0">Itt lesz a grafikon.</p>
+          </section>
+          </div>
+        </section>
+        <section class="lap">
+          <div class="row row-cols-1 row-cols-md-3 g-3 mb-3">
+            <div class="col">
+              <article class="helyezes">
+                <span class="helyezes-jel helyezes-1" aria-hidden="true"><svg class="korona" viewBox="0 0 24 24"><path fill="currentColor" d="M4 16.5 5.15 8.1 9.1 12.4 12 5.2l2.9 7.2 3.95-4.3L20 16.5H4zm0 1.6h16V20H4v-1.9z"/></svg></span>
+                <strong>Kovács Anna</strong>
+                <b>46 mp</b>
+                <span class="helyezes-megj">tételre</span>
+              </article>
+            </div>
+            <div class="col">
+              <article class="helyezes">
+                <span class="helyezes-jel helyezes-2" aria-hidden="true"><i class="bi bi-award-fill"></i></span>
+                <strong>Nagy Péter</strong>
+                <b>52 mp</b>
+                <span class="helyezes-megj">tételre</span>
+              </article>
+            </div>
+            <div class="col">
+              <article class="helyezes">
+                <span class="helyezes-jel helyezes-3" aria-hidden="true"><i class="bi bi-award-fill"></i></span>
+                <strong>Kis Anna</strong>
+                <b>70 mp</b>
+                <span class="helyezes-megj">tételre</span>
+              </article>
+            </div>
+          </div>
+          <div class="oszlop">
+          <section class="kartya mb-3">
+            <h2>Felvitt áru, darab</h2>
+            <div class="sav">
+              <div class="sav-sor"><span>Kovács Anna</span><div><i style="--v: 100%"></i></div><b>146</b></div>
+              <div class="sav-sor"><span>Nagy Péter</span><div><i style="--v: 67%"></i></div><b>98</b></div>
+              <div class="sav-sor"><span>Kis Anna</span><div><i style="--v: 8%"></i></div><b>12</b></div>
+            </div>
+          </section>
+          <div class="table-responsive kartya">
+            <table class="table table-hover tabla mb-0">
+              <thead>
+                <tr><th>Dolgozó</th><th>Felvitt áru</th><th>Összekészített rendelés</th><th>Tempó</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Kovács Anna</td><td>146</td><td>38</td><td>46 mp / tétel</td></tr>
+                <tr><td>Nagy Péter</td><td>98</td><td>41</td><td>52 mp / tétel</td></tr>
+                <tr><td>Kis Anna</td><td>12</td><td>4</td><td>70 mp / tétel</td></tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </main>
+  <script src="/script.js"></script>
+<script>
+async function initKimutatas() {
+  await belepett();
+  const keszletPanel = document.querySelectorAll('.lap')[0];
+  const dolgozoPanel = document.querySelectorAll('.lap')[1];
+  const idoszak = [...document.querySelectorAll('input[name="range"]')];
+  const napok = [7, 30, 365];
+
+  async function betolt() {
+    const nap = napok[idoszak.findIndex(x => x.checked)] || 30;
+    const valasz = await apiCall('/api/kimutatas?nap=' + nap);
+    if (!valasz.ok) return;
+    const d = valasz.json.data;
+    const kpi = keszletPanel.querySelectorAll('.mutato');
+    kpi[0].querySelector('b').textContent = d.cikkszam;
+    kpi[1].querySelector('b').textContent = d.szazalek === null ? '–' : ((d.szazalek > 0 ? '+' : '') + d.szazalek + '%');
+    kpi[2].querySelector('b').textContent = d.rotacio === null ? '–' : (d.rotacio + ' nap');
+    kpi[3].querySelector('b').textContent = d.hiany;
+    const meter = keszletPanel.querySelector('.sav');
+    const max = d.sorok.length ? Number(d.sorok[0].db) : 1;
+    meter.innerHTML = d.sorok.map(sor => {
+      const v = max ? Math.round(Number(sor.db) / max * 100) : 0;
+      return '<div class="sav-sor"><span>' + esc(sor.nev) + '</span><div><i style="--v: ' + v + '%"></i></div><b>' + sor.db + '</b></div>';
+    }).join('') || '<p class="mb-0">Még nincs kiszedés ebben az időszakban.</p>';
+    const rangok = dolgozoPanel.querySelectorAll('.helyezes');
+    const top = d.dolgozok.filter(x => x.tempo !== null).slice(0, 3);
+    rangok.forEach((rank, i) => {
+      const sor = top[i];
+      rank.querySelector('strong').textContent = sor ? sor.nev : '–';
+      rank.querySelector('b').textContent = sor ? sor.tempo + ' mp' : '–';
+    });
+    const felvitt = dolgozoPanel.querySelector('.sav');
+    const maxF = d.dolgozok.length ? Math.max(...d.dolgozok.map(x => Number(x.felvitt))) : 1;
+    felvitt.innerHTML = d.dolgozok.map(sor => {
+      const v = maxF ? Math.round(Number(sor.felvitt) / maxF * 100) : 0;
+      return '<div class="sav-sor"><span>' + esc(sor.nev) + '</span><div><i style="--v: ' + v + '%"></i></div><b>' + sor.felvitt + '</b></div>';
+    }).join('');
+    const tbody = dolgozoPanel.querySelector('tbody');
+    tbody.innerHTML = d.dolgozok.map(sor => {
+      return '<tr><td>' + esc(sor.nev) + '</td><td>' + sor.felvitt + '</td><td>' + sor.kiszedes + '</td><td>'
+        + (sor.tempo === null ? '–' : sor.tempo + ' mp / tétel') + '</td></tr>';
+    }).join('');
+  }
+
+  idoszak.forEach(x => x.addEventListener('change', betolt));
+  betolt();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  kapcsolat();
+  initKimutatas();
+});
+</script>
+</body>
+</html>

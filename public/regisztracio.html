@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <title>Regisztráció</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/colors.css">
+  <link rel="stylesheet" href="/css/app.css">
+
+  <link rel="manifest" href="/manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+
+</head>
+<body>
+  <header class="fejlec fejlec-cim">
+    <h1 class="oldal-cim">Regisztráció</h1>
+  </header>
+  <main id="tartalom" class="container fo">
+    <div class="row g-3">
+      <div class="col-lg-7">
+        <section class="kartya h-100">
+          <h2>Cég</h2>
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label class="form-label" for="nev">Cégnév</label>
+              <input class="form-control" id="nev" autocomplete="organization">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="adoszam">Adószám</label>
+              <input class="form-control" id="adoszam" inputmode="numeric" autocomplete="off">
+              <div class="form-text">8 számjegy, áfakód és megyekód, például 12345676-1-08.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="szekhely">Székhely</label>
+              <input class="form-control" id="szekhely" autocomplete="street-address">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="kapcsolat">Kapcsolattartó</label>
+              <input class="form-control" id="kapcsolat" autocomplete="name">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="telefon">Telefon</label>
+              <input class="form-control" id="telefon" type="tel" autocomplete="tel">
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="email">E-mail</label>
+              <input class="form-control" id="email" type="email" autocomplete="email">
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="col-lg-5">
+        <section class="kartya h-100">
+          <h2>Főfiók</h2>
+          <div class="mb-3">
+            <label class="form-label" for="azonosito">Cégazonosító</label>
+            <input class="form-control" id="azonosito" autocomplete="off">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="ffnev">Felhasználónév</label>
+            <input class="form-control" id="ffnev" autocomplete="off">
+            <div class="form-text">A főfiók nem törölhető.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="j1">Jelszó</label>
+            <input class="form-control" id="j1" type="password" autocomplete="new-password">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="j2">Jelszó újra</label>
+            <input class="form-control" id="j2" type="password" autocomplete="new-password">
+          </div>
+          <a class="btn btn-warning nagy-gomb w-100" href="/profil.html">Regisztráció</a>
+        </section>
+      </div>
+    </div>
+    <div class="d-grid mt-3">
+      <a class="btn btn-outline-secondary nagy-gomb" href="/index.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Vissza a céges belépéshez</a>
+    </div>
+  </main>
+  <script src="/script.js"></script>
+<script>
+function initRegisztracio() {
+  const gomb = gombSzoveg('Regisztráció');
+  if (!gomb) return;
+  gomb.addEventListener('click', async (e) => {
+    e.preventDefault();
+    const mezok = ['nev', 'adoszam', 'szekhely', 'kapcsolat', 'telefon', 'email', 'azonosito', 'ffnev', 'j1', 'j2'];
+    for (const id of mezok) {
+      if (!kotelezo(document.getElementById(id))) return;
+    }
+    if (!adoszamErvenyes(document.getElementById('adoszam').value)) {
+      alert('Az adószám nem érvényes');
+      document.getElementById('adoszam').focus();
+      return;
+    }
+    if (!emailErvenyes(document.getElementById('email').value)) {
+      alert('Az e-mail cím nem érvényes');
+      document.getElementById('email').focus();
+      return;
+    }
+    if (document.getElementById('j1').value.length < 6) {
+      alert('A jelszó legalább 6 karakter legyen');
+      document.getElementById('j1').focus();
+      return;
+    }
+    if (document.getElementById('j1').value !== document.getElementById('j2').value) {
+      alert('A két jelszó nem egyezik');
+      document.getElementById('j2').focus();
+      return;
+    }
+    const { ok, json } = await jsonKuld('/api/regisztracio', 'POST', {
+      nev: document.getElementById('nev').value,
+      adoszam: document.getElementById('adoszam').value,
+      szekhely: document.getElementById('szekhely').value,
+      kapcsolat: document.getElementById('kapcsolat').value,
+      telefon: document.getElementById('telefon').value,
+      email: document.getElementById('email').value,
+      azonosito: document.getElementById('azonosito').value,
+      ffnev: document.getElementById('ffnev').value,
+      jelszo: document.getElementById('j1').value,
+      jelszo2: document.getElementById('j2').value
+    });
+    if (!ok) return alert(json.error || 'Sikertelen regisztráció');
+    location.href = json.redirect;
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  kapcsolat();
+  initRegisztracio();
+});
+</script>
+</body>
+</html>
