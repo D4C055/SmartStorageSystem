@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media.Imaging;
 
 namespace RaktarKliensWPF
@@ -15,14 +16,53 @@ namespace RaktarKliensWPF
         private CookieContainer cookieContainer = new CookieContainer();
         private const string BaseUrl = "http://localhost:3000";
         private string offlineQueueFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "offline_queue.json");
+        private StringBuilder _scannerBuffer = new StringBuilder();
+        private System.Windows.Threading.DispatcherTimer _scannerTimer;
 
         public MainWindow()
         {
             InitializeComponent();
+            InitScanner();
             var timer = new System.Windows.Threading.DispatcherTimer();
             timer.Interval = TimeSpan.FromSeconds(2);
             timer.Tick += (s, e) => Szinkronizal();
             timer.Start();
+        }
+
+        private void InitScanner()
+        {
+            _scannerTimer = new System.Windows.Threading.DispatcherTimer();
+            _scannerTimer.Interval = TimeSpan.FromMilliseconds(80);
+            _scannerTimer.Tick += (s, e) =>
+            {
+                _scannerTimer.Stop();
+                _scannerBuffer.Clear();
+            };
+        }
+
+        private void TextBox_KeyDown(object sender, KeyEventArgs e)
+        {
+            var textBox = (TextBox)sender;
+
+            if (e.Key == Key.Enter)
+            {
+                _scannerTimer?.Stop();
+                string kod = _scannerBuffer.ToString().Trim();
+                _scannerBuffer.Clear();
+
+                if (kod.Length > 0)
+                {
+                    textBox.Text = kod;
+                    textBox.CaretIndex = textBox.Text.Length;
+                }
+                e.Handled = true;
+            }
+            else
+            {
+                _scannerBuffer.Append(e.Key.ToString());
+                _scannerTimer?.Stop();
+                _scannerTimer?.Start();
+            }
         }
 
         private void OfflineMent(string url, string method, string body)

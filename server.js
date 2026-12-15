@@ -1412,8 +1412,9 @@ app.get('/api/figyelmezes', requireJog('jog_keszletfigyeles'), async (req, res) 
       [req.session.ceg.id]
     );
     if (!ceg[0].keszletfigyeles) {
-      return res.status(200).json({ success: true, data: { szezon: [], hiany: [] } });
+      return res.status(200).json({ success: true, data: { szezon: [], hiany: [], elorejelzes: [] } });
     }
+
     const [hiany] = await pool.query(
       `SELECT c.nev, c.minimum, COALESCE(SUM(k.mennyiseg), 0) db,
          (SELECT t.kod FROM keszlet k2
@@ -1427,11 +1428,13 @@ app.get('/api/figyelmezes', requireJog('jog_keszletfigyeles'), async (req, res) 
        HAVING db < c.minimum`,
       [req.session.ceg.id]
     );
+
     const honap = new Date().getMonth();
     const szezon = [];
     if (honap === 10 || honap === 11 || honap === 0) {
       szezon.push('November–január: a téli időszakban a fogyás magasabb lehet.');
     }
+
     const [fogyas] = await pool.query(
       `SELECT c.nev, COALESCE(SUM(k.mennyiseg), 0) keszlet, COALESCE(SUM(-m.mennyiseg), 0) fogyott
        FROM cikk c
@@ -1443,58 +1446,41 @@ app.get('/api/figyelmezes', requireJog('jog_keszletfigyeles'), async (req, res) 
        HAVING fogyott > 0 AND keszlet < fogyott`,
       [ceg[0].elorejelzes_nap, req.session.ceg.id]
     );
+
     fogyas.forEach(sor => {
       szezon.push(sor.nev + ': a következő ' + ceg[0].elorejelzes_nap + ' napra a készlet kevés lehet.');
     });
-    res.status(200).json({ success: true, data: { szezon, hiany } });
-  } catch (err) {
-    hiba(res, err);
-  }
-});
 
-app.get('/api/webshop', requireJog('jog_adminisztracio'), async (req, res) => {
-  try {
-    const [ceg] = await pool.query(
-      'SELECT webshop_lathato, webshop_egyeztetes FROM ceg WHERE id = ?',
+    const [elorejelzes] = await pool.query(
+      `SELECT c.id, c.nev, c.minimum,
+         COALESCE(SUM(k.mennyiseg), 0) keszlet,
+         COALESCE(SUM(CASE WHEN MONTH(m.ido) = MONTH(NOW()) AND m.tipus = 'kiszedes' THEN -m.mennyiseg ELSE 0 END), 0) fogyas_most,
+         COALESCE(SUM(CASE WHEN MONTH(m.ido) = MONTH(DATE_ADD(NOW(), INTERVAL 1 MONTH)) AND m.tipus = 'kiszedes' THEN -m.mennyiseg ELSE 0 END), 0) fogyas_kovetkezo,
+         COALESCE(SUM(CASE WHEN m.tipus = 'kiszedes' AND m.ido >= DATE_SUB(NOW(), INTERVAL 12 MONTH) THEN -m.mennyiseg ELSE 0 END), 0) fogyas_12honap
+       FROM cikk c
+       LEFT JOIN keszlet k ON k.cikk_id = c.id
+       LEFT JOIN mozgas m ON m.cikk_id = c.id AND m.visszaallitva = 0
+       WHERE c.ceg_id = ?
+       GROUP BY c.id
+       HAVING fogyas_12honap > 0`,
       [req.session.ceg.id]
     );
-    const [rendelesek] = await pool.query(
-      `SELECT * FROM rendeles WHERE ceg_id = ? AND allapot <> 'lezarva'
-       ORDER BY prioritas DESC, letrehozva`,
-      [req.session.ceg.id]
-    );
-    for (const rendeles of rendelesek) {
-      const [tetelek] = await pool.query(
-        `SELECT rt.mennyiseg, c.nev, t.kod FROM rendeles_tetel rt
-         JOIN cikk c ON c.id = rt.cikk_id
-         JOIN tarhely t ON t.id = rt.tarhely_id
-         WHERE rt.rendeles_id = ? ORDER BY rt.sorrend`,
-        [rendeles.id]
-      );
-      rendeles.tetelek = tetelek;
-    }
-    const [keszlet] = await pool.query(
-      `SELECT COALESCE(SUM(k.mennyiseg), 0) db FROM keszlet k
-       JOIN cikk c ON c.id = k.cikk_id WHERE c.ceg_id = ?`,
-      [req.session.ceg.id]
-    );
-    const [foglalt] = await pool.query(
-      `SELECT COALESCE(SUM(rt.mennyiseg), 0) db FROM rendeles_tetel rt
-       JOIN rendeles r ON r.id = rt.rendeles_id
-       WHERE r.ceg_id = ? AND r.allapot <> 'lezarva'`,
-      [req.session.ceg.id]
-    );
-    const szabad = Math.max(0, Number(keszlet[0].db) - Number(foglalt[0].db));
-    res.status(200).json({
-      success: true,
-      data: {
-        lathato: ceg[0].webshop_lathato,
-        egyeztetes: ceg[0].webshop_egyeztetes,
-        szabad,
-        foglalt: Number(foglalt[0].db),
-        rendelesek
+
+    const elorejelzesLista = [];
+    for (const cikk of elorejelzes) {
+      const haviAtlag = Number(cikk.fogyas_12honap) / 12;
+      const kovetkezoHaviBecsles = Math.max(haviAtlag, Number(cikk.fogyas_kovetkezo));
+      if (Number(cikk.keszlet) < kovetkezoHaviBecsles && kovetkezoHaviBecsles > 0) {
+        elorejelzesLista.push({
+          nev: cikk.nev,
+          keszlet: Number(cikk.keszlet),
+          becsles: Math.round(kovetkezoHaviBecsles),
+          havi_atlag: Math.round(haviAtlag)
+        });
       }
-    });
+    }
+
+    res.status(200).json({ success: true, data: { szezon, hiany, elorejelzes: elorejelzesLista } });
   } catch (err) {
     hiba(res, err);
   }

@@ -73,12 +73,25 @@ async function initFigyelmezes() {
   const sor = document.querySelector('.varosor');
   if (!d.hiany.length) {
     sor.innerHTML = '<p class="mb-0">Nincs minimum alatt lévő cikk.</p>';
-    return;
+  } else {
+    sor.innerHTML = d.hiany.map(c => {
+      return '<article class="is-stop"><div><strong>' + esc(c.nev) + '</strong><div>' + esc(c.polc || '–')
+        + '</div></div><div>' + c.db + ' db · határ ' + c.minimum + ' db</div><span class="badge text-bg-danger">Hiány</span></article>';
+    }).join('');
   }
-  sor.innerHTML = d.hiany.map(c => {
-    return '<article class="is-stop"><div><strong>' + esc(c.nev) + '</strong><div>' + esc(c.polc || '–')
-      + '</div></div><div>' + c.db + ' db · határ ' + c.minimum + ' db</div><span class="badge text-bg-danger">Hiány</span></article>';
-  }).join('');
+  if (d.elorejelzes && d.elorejelzes.length > 0) {
+    const elorejelzesDiv = document.createElement('section');
+    elorejelzesDiv.innerHTML = '<h2 class="csoport">Előrejelzés (következő hónap)</h2>';
+    const lista = document.createElement('div');
+    lista.className = 'varosor mb-3';
+    lista.innerHTML = d.elorejelzes.map(e => {
+      return '<article class="is-wait"><div><strong>' + esc(e.nev) + '</strong><div>Készlet: '
+        + e.keszlet + ' db · Becsült fogyás: ' + e.becsles + ' db</div></div>'
+        + '<span class="badge text-bg-warning">Rendelés esedékes</span></article>';
+    }).join('');
+    elorejelzesDiv.appendChild(lista);
+    document.querySelector('main').appendChild(elorejelzesDiv);
+  }
 }
 
 document.addEventListener('DOMContentLoaded', function () {
