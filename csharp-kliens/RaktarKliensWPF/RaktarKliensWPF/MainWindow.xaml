@@ -5,8 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:RaktarKliensWPF"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800"
-    WindowStartupLocation="CenterScreen">
+       Title="Smart Storage System - Kliens" Height="650" Width="800"
+        WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -20,31 +20,34 @@
         </Border>
 
         <TabControl Grid.Row="1" Margin="10">
-        
             <TabItem Header="Bejelentkezés">
                 <StackPanel Margin="20" VerticalAlignment="Top">
                     <TextBlock Text="Cégazonosító:" FontSize="14" Margin="0,0,0,5"/>
                     <TextBox x:Name="TxtCegAzonosito" Width="300" Height="30" 
                              HorizontalAlignment="Left" FontSize="14" Margin="0,0,0,10"
                              Text="ESZAKI"/>
-
                     <TextBlock Text="Jelszó:" FontSize="14" Margin="0,0,0,5"/>
                     <PasswordBox x:Name="TxtJelszo" Width="300" Height="30" 
                                  HorizontalAlignment="Left" FontSize="14" Margin="0,0,0,10"
                                  Password="jelszo"/>
-
-                    <Button x:Name="BtnLogin" Content="Bejelentkezés" 
+                    <Button x:Name="BtnLogin" Content="Cég beléptetése" 
                             Width="200" Height="40" FontSize="14" 
                             HorizontalAlignment="Left"
                             Background="#F59E0B" Foreground="Black" FontWeight="Bold"
                             Click="BtnLogin_Click" Margin="0,0,0,10"/>
-
+                    <TextBlock Text="Felhasználó:" FontSize="14" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="CmbFelhasznalo" Width="300" Height="30" 
+                              HorizontalAlignment="Left" FontSize="14" Margin="0,0,0,10"/>
+                    <Button x:Name="BtnUserLogin" Content="Felhasználó beléptetése" 
+                            Width="200" Height="40" FontSize="14" 
+                            HorizontalAlignment="Left"
+                            Background="#F59E0B" Foreground="Black" FontWeight="Bold"
+                            Click="BtnUserLogin_Click" Margin="0,0,0,10"/>
                     <TextBlock x:Name="LoginStatusText" Text="" 
                                FontSize="14" FontWeight="Bold" Foreground="Gray"/>
                 </StackPanel>
             </TabItem>
 
-        
             <TabItem Header="Kapcsolat">
                 <StackPanel Margin="20" VerticalAlignment="Top">
                     <TextBlock Text="Szerver állapot:" FontSize="16" Margin="0,0,0,10"/>
@@ -59,25 +62,106 @@
                 </StackPanel>
             </TabItem>
 
-         
             <TabItem Header="QR-kód generálás">
-                <StackPanel Margin="20" VerticalAlignment="Top">
-                    <TextBlock Text="Kód (pl. LOC:A-03-2, SKU:MK-L-204):" FontSize="14" Margin="0,0,0,5"/>
-                    <TextBox x:Name="TxtQrKod" Width="300" Height="30" 
+                <Grid Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Kód (pl. LOC:A-03-2, SKU:MK-L-204):" FontSize="14" Margin="0,0,0,5"/>
+                    <TextBox Grid.Row="1" x:Name="TxtQrKod" Width="300" Height="30" 
                              HorizontalAlignment="Left" FontSize="14" Margin="0,0,0,10"
                              Text="LOC:A-03-2"/>
-                    <Button x:Name="BtnGenerateQr" Content="QR-kód generálása" 
+                    <Button Grid.Row="1" x:Name="BtnGenerateQr" Content="QR-kód generálása" 
                             Width="200" Height="40" FontSize="14" 
-                            HorizontalAlignment="Left"
+                            HorizontalAlignment="Right"
                             Background="#F59E0B" Foreground="Black" FontWeight="Bold"
                             Click="BtnGenerateQr_Click" Margin="0,0,0,20"/>
 
-                    <Border BorderBrush="Gray" BorderThickness="1" 
-        Width="250" Height="250" HorizontalAlignment="Left" 
-        ClipToBounds="True" Padding="5">
-                        <Image x:Name="ImgQrKod" Stretch="Uniform" 
-           MaxWidth="240" MaxHeight="240"/>
+                    <Border Grid.Row="2" BorderBrush="Gray" BorderThickness="1" 
+                            HorizontalAlignment="Center" VerticalAlignment="Center"
+                            ClipToBounds="True" Padding="5" MinWidth="200" MinHeight="200"
+                            MaxWidth="300" MaxHeight="300">
+                        <Image x:Name="ImgQrKod" Stretch="Uniform"/>
                     </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Árufelvétel">
+                <StackPanel Margin="20" VerticalAlignment="Top">
+                    <TextBlock Text="Cikk kódja:" FontSize="14" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtBevetelCikk" Width="300" Height="30" 
+                             HorizontalAlignment="Left" FontSize="14" Margin="0,0,0,10"
+                             Text="SKU:MK-L-204"/>
+                    <TextBlock Text="Polc kódja:" FontSize="14" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtBevetelPolc" Width="300" Height="30" 
+                             HorizontalAlignment="Left" FontSize="14" Margin="0,0,0,10"
+                             Text="LOC:A-02-1"/>
+                    <TextBlock Text="Mennyiség:" FontSize="14" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtBevetelMennyiseg" Width="300" Height="30" 
+                             HorizontalAlignment="Left" FontSize="14" Margin="0,0,0,10"
+                             Text="5"/>
+                    <Button x:Name="BtnBevetel" Content="Betárolás" 
+                            Width="200" Height="40" FontSize="14" 
+                            HorizontalAlignment="Left"
+                            Background="#F59E0B" Foreground="Black" FontWeight="Bold"
+                            Click="BtnBevetel_Click" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="BevetelStatusText" Text="" 
+                               FontSize="14" FontWeight="Bold" Foreground="Gray"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Kiszedés">
+                <StackPanel Margin="20" VerticalAlignment="Top">
+                    <TextBlock Text="Rendelés ID:" FontSize="14" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtKiszedesRendeles" Width="300" Height="30" 
+                             HorizontalAlignment="Left" FontSize="14" Margin="0,0,0,10"
+                             Text="1"/>
+                    <TextBlock Text="Beolvasott kód:" FontSize="14" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtKiszedesKod" Width="300" Height="30" 
+                             HorizontalAlignment="Left" FontSize="14" Margin="0,0,0,10"
+                             Text="SKU:MK-L-204"/>
+                    <Button x:Name="BtnKiszedesBeolvas" Content="Beolvasás" 
+                            Width="200" Height="40" FontSize="14" 
+                            HorizontalAlignment="Left"
+                            Background="#F59E0B" Foreground="Black" FontWeight="Bold"
+                            Click="BtnKiszedesBeolvas_Click" Margin="0,0,0,10"/>
+                    <Button x:Name="BtnKiszedesLezar" Content="Kiszedés lezárása" 
+                            Width="200" Height="40" FontSize="14" 
+                            HorizontalAlignment="Left"
+                            Background="#F59E0B" Foreground="Black" FontWeight="Bold"
+                            Click="BtnKiszedesLezar_Click" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="KiszedesStatusText" Text="" 
+                               FontSize="14" FontWeight="Bold" Foreground="Gray"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Leltár">
+                <StackPanel Margin="20" VerticalAlignment="Top">
+                    <TextBlock Text="Cikk ID:" FontSize="14" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtLeltarCikkId" Width="300" Height="30" 
+                             HorizontalAlignment="Left" FontSize="14" Margin="0,0,0,10"
+                             Text="1"/>
+                    <TextBlock Text="Tárhely ID:" FontSize="14" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtLeltarTarhelyId" Width="300" Height="30" 
+                             HorizontalAlignment="Left" FontSize="14" Margin="0,0,0,10"
+                             Text="1"/>
+                    <TextBlock Text="Számolt mennyiség:" FontSize="14" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtLeltarSzamolt" Width="300" Height="30" 
+                             HorizontalAlignment="Left" FontSize="14" Margin="0,0,0,10"
+                             Text="10"/>
+                    <Button x:Name="BtnLeltar" Content="Igazítás" 
+                            Width="200" Height="40" FontSize="14" 
+                            HorizontalAlignment="Left"
+                            Background="#F59E0B" Foreground="Black" FontWeight="Bold"
+                            Click="BtnLeltar_Click" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="LeltarStatusText" Text="" 
+                               FontSize="14" FontWeight="Bold" Foreground="Gray"/>
                 </StackPanel>
             </TabItem>
         </TabControl>
